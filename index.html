@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyone Grows Differently</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400..800&family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+/* VOICE: warm, bouncy, classroom-loud — a Grade 3 bilingual health lesson on a projector
+   IDEA: a paper-cutout picture book starring one family (Grandma, Dad, Mom, Ben, Lily) and two classmates
+   PICTURE: layered cut-paper scenes — home, park, hills — with grain, soft shadows and patterned paper
+   COLOUR and TYPE: navy, forest, ochre, burnt orange, plum, teal on cream; Fredoka + Nunito + Noto Sans TC
+   LAYOUT: a 16:9 stage scaled to the screen; one action per slide; teacher bar underneath */
+:root{--ink:#1E2B4A;--soft:#55586A;--cream:#F3E8D2;--paper:#FBF5E8;--sage:#DCE6D3;--teal:#2A7B7B;--orange:#C8602F;--orange-dk:#A3461C;--ochre:#D9A33B;--lemon:#F1DDA8;--peach:#F2CDB5;--plum:#6B3A5E;--forest:#2F5D46;--good:#21665A;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#151E35;overflow:hidden}
+body{font-family:'Nunito','Noto Sans TC',Arial,sans-serif;color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:5px solid var(--teal);outline-offset:4px}
+#wrap{position:absolute;inset:0 0 66px 0}
+#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;border-radius:26px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);background:var(--cream)}
+.slide{position:absolute;inset:0;display:none;background:var(--cream)}
+.slide.on{display:block}
+.slide::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.2;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sage{background:var(--sage)}.ochre{background:var(--ochre)}
+.dots{background-image:radial-gradient(rgba(30,43,74,.08) 2.5px,transparent 3px);background-size:34px 34px}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.ab{position:absolute;z-index:2}
+.fit svg{width:100%;height:100%;display:block}
+.pad{position:absolute;inset:0;padding:56px 90px 50px;display:flex;flex-direction:column;gap:22px;z-index:2}
+h1,h2,h3{font-family:'Fredoka','Noto Sans TC',Arial,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:92px}h2{font-size:60px}h3{font-size:40px}
+p{margin:0;font-size:32px;line-height:1.3}
+.tag{display:inline-block;align-self:flex-start;background:var(--ink);color:var(--cream);font-weight:800;font-size:24px;padding:7px 22px;border-radius:30px}
+.tag.lt{background:var(--paper);color:var(--ink)}
+.zh{color:var(--orange-dk);font-weight:700}
+.py{color:var(--soft);font-size:24px;font-weight:600}
+body.nopy .py{display:none!important}
+.paper{background:var(--paper);border-radius:24px;box-shadow:0 1px 0 rgba(30,43,74,.06),6px 8px 0 rgba(30,43,74,.14),0 18px 30px -10px rgba(30,43,74,.38)}
+.card{padding:22px 26px}
+.row{display:flex;gap:24px;align-items:center}
+.col{display:flex;flex-direction:column;gap:14px}
+.btn{background:var(--paper);border:0;border-radius:40px;padding:12px 28px;font-size:28px;font-weight:800;box-shadow:4px 6px 0 rgba(30,43,74,.25),0 10px 18px -8px rgba(30,43,74,.4);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-3px)}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 2px 0 rgba(30,43,74,.25)}
+.btn.dark{background:var(--ink);color:var(--cream)}.btn.och{background:var(--ochre)}.btn.pch{background:var(--peach)}.btn.sg{background:var(--sage)}
+.spk{flex:none;width:62px;height:62px;border-radius:50%;border:0;background:var(--ochre);display:inline-grid;place-items:center;box-shadow:3px 5px 0 rgba(30,43,74,.25);transition:transform .12s}
+.spk:hover{transform:scale(1.08)}
+.spk svg{width:32px;height:32px}
+.spk.sm{width:50px;height:50px}.spk.sm svg{width:26px;height:26px}
+.spk.playing{animation:pulse .6s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.12);background:#E6B65A}}
+.fb{min-height:46px;font:700 32px 'Fredoka','Noto Sans TC',sans-serif}
+.good{color:var(--good)}.try{color:var(--orange-dk)}
+.bubble{background:var(--paper);border-radius:28px;padding:14px 24px;font:600 34px/1.2 'Fredoka',sans-serif;box-shadow:4px 6px 0 rgba(30,43,74,.2),0 12px 22px -8px rgba(30,43,74,.35)}
+.bubble::after{content:'';position:absolute;left:var(--tx,40px);bottom:-20px;border:12px solid transparent;border-top:14px solid var(--paper);border-bottom:0;width:0;height:0}
+.bubble.hide{opacity:0;transform:translateY(10px) scale(.9);pointer-events:none}
+.bubble{transition:opacity .3s,transform .3s}
+.tapc{cursor:pointer}
+.tapc:hover{filter:brightness(1.04)}
+.bounce{animation:bounce .5s}
+@keyframes bounce{40%{transform:translateY(-18px)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.slide.on .a{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*100ms)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.slide.on .pop{animation:popin .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i,0)*120ms + 150ms)}
+@keyframes popin{from{opacity:0;transform:scale(.6)}}
+.slide.on g.rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*140ms + 150ms)}
+/* name pills */
+.pill{font:700 30px 'Fredoka','Noto Sans TC',sans-serif;background:var(--paper);border:0;border-radius:30px;padding:8px 22px;box-shadow:3px 5px 0 rgba(30,43,74,.22);white-space:nowrap;transform:translateX(-50%)}
+.pill .zh{font-size:26px}
+.pill.lit{background:var(--ochre)}
+/* goals */
+.goal{display:flex;align-items:center;gap:22px;text-align:left;font-size:32px;font-weight:700;line-height:1.3;padding:30px 28px;border:0;transition:background .2s}
+.goal .star{flex:none;width:72px;height:72px}
+.goal .star path{fill:var(--paper);stroke:var(--ink);stroke-width:5;transition:fill .3s}
+.goal.done{background:var(--lemon)}.goal.done .star path{fill:var(--ochre)}
+.goal .txt{flex:1}
+/* flip */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.flip{position:relative;perspective:1000px;height:318px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;border-radius:24px;cursor:pointer}
+.flip .back{transform:rotateY(180deg);background:var(--lemon)}
+.flip .art{width:100%;height:170px;display:flex;justify-content:center}
+.flip .art svg{height:100%;width:auto;max-width:100%}
+.flip h3{font-size:46px}
+.flip .back .zh{font-size:72px;line-height:1.1}
+.flip .act{font-size:26px;color:var(--soft);font-weight:700;text-align:center}
+.flip .spk{position:absolute;right:16px;bottom:16px}
+/* picks */
+.pick{border:0;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s,background .2s}
+.pick:hover{transform:translateY(-6px)}
+.pick.sel{background:#DCE3EE;transform:translateY(-6px)}
+.pick.ok{background:#CFE5D6}
+.pick .lab{font:700 30px 'Fredoka','Noto Sans TC',sans-serif}
+.pick .lab .zh{font-size:26px}
+.chk{font:700 24px 'Fredoka',sans-serif;color:var(--good);min-height:30px;text-align:center}
+/* sentence */
+.sent{font:600 74px/1.25 'Fredoka',sans-serif}
+.blank{font:inherit;background:var(--ochre);border:0;border-radius:22px;padding:0 22px;box-shadow:5px 7px 0 rgba(30,43,74,.25);color:var(--ink)}
+.blank:hover{background:#E6B65A}
+/* sort */
+.sort{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.sc{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:20px 14px}
+.sc .art{height:140px;width:100%;display:flex;justify-content:center}.sc .art svg{height:100%;width:auto}
+.sc h3{font-size:34px;min-height:76px;display:flex;align-items:center}
+.sc .btn{font-size:24px;padding:9px 18px;display:flex;align-items:center;gap:8px;width:100%;justify-content:center}
+.sc .btn svg{width:30px;height:30px}
+.sc .res{font:700 24px 'Fredoka',sans-serif;min-height:60px}
+.sc.fam{background:var(--peach)}.sc.cho{background:var(--lemon)}.sc.both{background:#CFE5D6}
+/* key */
+.word{display:inline-block}
+.slide.on .word{animation:popin .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*120ms + 200ms)}
+.loud #keyH{transform:scale(1.08)}.soft #keyH{opacity:.5}
+#keyH{transition:transform .3s,opacity .3s}
+/* feelings, meter */
+.mood svg{width:150px;height:150px}
+.meter{display:flex;gap:14px}.meter svg{width:64px;height:64px}
+.meter path{fill:rgba(30,43,74,.14)!important}
+.meter .lit svg path{fill:var(--orange)!important}
+.kw{text-align:left;font-size:30px;padding:16px 26px;border-radius:24px;display:flex;gap:16px;align-items:center;width:100%}
+.kw .who{font-size:22px;color:var(--orange-dk);display:block}
+.kw.used{background:#CFE5D6}
+/* timer */
+.timer{font:700 130px/1 'Fredoka',sans-serif;font-variant-numeric:tabular-nums}
+/* nav */
+#nav{position:fixed;left:0;right:0;bottom:0;height:66px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--cream);padding:0 14px}
+#nav button{background:#2B3756;border:0;border-radius:14px;min-width:48px;height:46px;display:grid;place-items:center;color:var(--cream);font-weight:800;padding:0 14px;font-size:16px}
+#nav button:hover{background:#3A4870}
+#nav button[aria-pressed=true]{background:var(--ochre);color:var(--ink)}
+#nav svg{width:22px;height:22px}
+#pips{display:flex;gap:6px;flex-wrap:wrap;max-width:38vw}
+#pips button{min-width:0!important;width:14px!important;height:14px!important;padding:0!important;border-radius:50%!important;background:#4A5680!important}
+#pips button.on{background:var(--ochre)!important;width:30px!important;border-radius:8px!important}
+#count{font:700 18px 'Fredoka',sans-serif;min-width:64px;text-align:center}
+#notes{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);width:min(920px,94vw);background:var(--paper);color:var(--ink);border-radius:20px;padding:16px 22px;font-size:17px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none;z-index:20}
+#notes.on{display:block}
+#notes b{font-family:'Fredoka',sans-serif}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--paper);color:var(--ink);padding:10px 20px;border-radius:14px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:0;transition:opacity .3s;pointer-events:none;z-index:30}
+#toast.on{opacity:1}
+.conf{position:absolute;width:16px;height:16px;border-radius:4px;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="cut" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feDropShadow in="d" dx="3" dy="6" stdDeviation="5" flood-color="#1E2B4A" flood-opacity=".32"/></filter>
+<filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="2"/><feColorMatrix type="saturate" values="0"/></filter>
+<pattern id="pTiny" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.6" fill="#1E2B4A" opacity=".1"/></pattern>
+<pattern id="pDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.6" fill="#fff" opacity=".22"/><circle cx="18" cy="18" r="2.6" fill="#fff" opacity=".22"/></pattern>
+<pattern id="pDotsDark" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="3" fill="#8A5A14" opacity=".22"/></pattern>
+<pattern id="pRings" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 15 Q7.5 5 15 15 T30 15" stroke="#FBF5E8" stroke-opacity=".35" stroke-width="3" fill="none"/></pattern>
+<pattern id="pStripeH" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><rect width="30" height="7" fill="#fff" opacity=".14"/></pattern>
+<pattern id="pKnit" width="16" height="14" patternUnits="userSpaceOnUse"><path d="M0 3 L8 10 L16 3" stroke="#000" stroke-opacity=".16" stroke-width="2.5" fill="none"/><path d="M0 0 L8 7 L16 0" stroke="#fff" stroke-opacity=".1" stroke-width="2" fill="none"/></pattern>
+<pattern id="pRib" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="5" height="14" fill="#000" opacity=".14"/><rect x="7" width="2" height="14" fill="#fff" opacity=".07"/></pattern>
+<pattern id="pStripe" width="40" height="48" patternUnits="userSpaceOnUse"><rect width="40" height="24" fill="#E0B03A"/><rect y="24" width="40" height="24" fill="#2F4B7C"/><rect y="22" width="40" height="4" fill="#F3E8D2"/></pattern>
+<pattern id="pFloral" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="8" cy="12" r="5" fill="#F1DDA8"/><circle cx="16" cy="12" r="5" fill="#F1DDA8"/><circle cx="12" cy="6" r="5" fill="#F1DDA8"/><circle cx="12" cy="18" r="5" fill="#F1DDA8"/><circle cx="12" cy="12" r="3.5" fill="#C8602F"/><circle cx="32" cy="34" r="4.5" fill="#F2CDB5"/><circle cx="40" cy="34" r="4.5" fill="#F2CDB5"/><circle cx="36" cy="29" r="4.5" fill="#F2CDB5"/><circle cx="36" cy="39" r="4.5" fill="#F2CDB5"/><circle cx="36" cy="34" r="3" fill="#6B3A5E"/><ellipse cx="30" cy="10" rx="6" ry="2.6" fill="#2F5D46" transform="rotate(-30 30 10)"/><ellipse cx="12" cy="38" rx="6" ry="2.6" fill="#2F5D46" transform="rotate(30 12 38)"/></pattern>
+<pattern id="pLeaf" width="44" height="44" patternUnits="userSpaceOnUse"><ellipse cx="11" cy="13" rx="8" ry="3.6" transform="rotate(-35 11 13)" fill="#fff" opacity=".2"/><ellipse cx="33" cy="33" rx="8" ry="3.6" transform="rotate(35 33 33)" fill="#fff" opacity=".2"/></pattern>
+<pattern id="pLeafV" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="10" fill="#fff" opacity=".1"/></pattern>
+<pattern id="pWave" width="40" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 Q10 2 20 12 T40 12" stroke="#C8602F" stroke-opacity=".6" stroke-width="4" fill="none"/></pattern>
+<pattern id="pHairG" width="18" height="16" patternUnits="userSpaceOnUse"><path d="M2 13 Q9 2 16 13" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" fill="none"/></pattern>
+<pattern id="pRedDot" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 22 L7.5 15 L15 22 L22.5 15 L30 22" stroke="#F3E8D2" stroke-opacity=".5" stroke-width="2.5" fill="none"/><circle cx="15" cy="6" r="2.8" fill="#F3E8D2" opacity=".6"/></pattern>
+<pattern id="pScarf" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="8" height="22" fill="#fff" opacity=".18"/></pattern>
+<pattern id="pWall" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 10 L40 24 L32 38 L24 24 Z" fill="#C99434" opacity=".2"/><circle cx="0" cy="50" r="3" fill="#2A7B7B" opacity=".22"/><circle cx="64" cy="50" r="3" fill="#2A7B7B" opacity=".22"/></pattern>
+<pattern id="pWood" width="220" height="34" patternUnits="userSpaceOnUse"><path d="M0 33 H220" stroke="#000" stroke-opacity=".16" stroke-width="3"/><path d="M130 0 V33" stroke="#000" stroke-opacity=".12" stroke-width="3"/></pattern>
+</defs></svg>
+
+<div id="wrap"><div id="stage"></div></div>
+<div id="notes" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+<nav id="nav" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div id="pips"></div>
+  <span id="count">1 / 17</span>
+  <button id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="pyBtn" aria-pressed="true" title="Show or hide pinyin (P)">Pinyin</button>
+  <button id="rsBtn" title="Reset this slide’s activity (R)">Reset</button>
+  <button id="nBtn" aria-pressed="false" title="Teacher notes (N)">Notes</button>
+  <button id="fsBtn" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button>
+</nav>
+<script>
+{
+/* ===== paper-cutout cast ===== */
+const INK='#1E2B4A',FO='#2F5D46',OC='#D9A33B',BO='#C8602F',PL='#6B3A5E',TE='#2A7B7B',AU='#8A3B22',CR='#FBF5E8';
+const shade=(hex,f)=>{f=f||.82;const n=parseInt(hex.slice(1),16);const c=[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v*f));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+const P=(d,f,pat,ex)=>`<path d="${d}" fill="${f}"${ex||''}/>`+(pat?`<path d="${d}" fill="url(#${pat})"/>`:'');
+const C=(x,y,r,f,pat,ex)=>`<circle cx="${+(+x).toFixed(1)}" cy="${+(+y).toFixed(1)}" r="${+(+r).toFixed(1)}" fill="${f}"${ex||''}/>`+(pat?`<circle cx="${+(+x).toFixed(1)}" cy="${+(+y).toFixed(1)}" r="${+(+r).toFixed(1)}" fill="url(#${pat})"/>`:'');
+const f1=v=>+v.toFixed(1);
+
+const CAST={
+  grandma:{name:'Grandma',zh:'奶奶',h:330,r:50,skin:'#E8C3A0',hair:'#BAB8B3',hs:'grey',eyes:'smile',glasses:'round',dimples:1,top:PL,pat:'pKnit',legs:'#3B2A44',bw:1.15},
+  dad:{name:'Dad',zh:'爸爸',h:400,r:52,skin:'#C68B63',hair:'#22202B',hs:'geo',eyes:'smile',glasses:'rect',dimples:1,top:FO,pat:'pRib',legs:'#24375E',brows:'#22202B',bw:1.1},
+  mom:{name:'Mom',zh:'媽媽',h:380,r:52,skin:'#E2A981',hair:AU,hs:'wavy',eyes:'big',top:TE,pat:'pLeaf',legs:'#3E5C8A',brows:'#6E2E1A',ear:1},
+  ben:{name:'Ben',zh:'哥哥',h:270,r:46,skin:'#C68B63',hair:'#2A1E1A',hs:'curly',eyes:'smile',dimples:1,top:'stripe',legs:'#24375E'},
+  lily:{name:'Lily',zh:'妹妹',h:240,r:44,skin:'#E2A981',hair:AU,hs:'pig',eyes:'big',top:'#B8322E',pat:'pRedDot',legs:PL,skirt:1},
+  leo:{name:'Leo',zh:'Leo',h:210,r:44,skin:'#B9784F',hair:'#5A3A22',hs:'short',eyes:'dots',top:'#3E5C8A',pat:'pDots',legs:FO,hood:1},
+  mimi:{name:'Mimi',zh:'Mimi',h:300,r:46,skin:'#F0CFA8',hair:'#1F1A17',hs:'bob',eyes:'dots',top:OC,pat:'pDotsDark',legs:BO,skirt:1},
+  baby:{name:'Baby',zh:'嬰兒',h:150,r:50,skin:'#E2A981',hair:AU,hs:'tuft',eyes:'big',top:'#F1DDA8',pat:'pDotsDark',legs:'#F1DDA8',baby:1},
+  guest:{name:'?',h:330,r:48,skin:'#D8C7A8',hair:'#A89676',hs:'short',eyes:'dots',top:'#B9A98A',pat:'pDots',legs:'#9C8B6C',plain:1}
+};
+
+function charG(id,o){
+  o=o||{};const c=CAST[id],r=c.r,h=c.h,cy=-h+r,sy=cy+r+8,bw=r*.95*(c.bw||1),aw=r*.34;
+  const L=c.baby?r*.5:(h-2*r-8)*.42,hipB=c.skirt?-L*.5:(c.baby?-L+4:-L+8),mood=o.mood||'happy',pose=o.pose||'down';
+  const top=c.top==='stripe'?'url(#pStripe)':c.top,sleeve=c.top==='stripe'?'#2F4B7C':shade(c.top,.9);
+  let s=`<ellipse cx="0" cy="2" rx="${f1(bw*1.6)}" ry="${f1(r*.16)}" fill="${INK}" opacity=".16"/>`;
+  // back hair
+  if(c.hs==='wavy')s+=P(`M${-r*1.18} ${cy-r*.2} C${-r*1.55} ${cy+r*.9} ${-r*1.6} ${cy+r*1.9} ${-r*1.25} ${cy+r*2.55} C${-r*1.05} ${cy+r*2.85} ${-r*.7} ${cy+r*2.6} ${-r*.6} ${cy+r*2.2} L${r*.6} ${cy+r*2.2} C${r*.7} ${cy+r*2.6} ${r*1.05} ${cy+r*2.85} ${r*1.25} ${cy+r*2.55} C${r*1.6} ${cy+r*1.9} ${r*1.55} ${cy+r*.9} ${r*1.18} ${cy-r*.2} C${r*.95} ${cy-r*1.45} ${-r*.95} ${cy-r*1.45} ${-r*1.18} ${cy-r*.2} Z`,c.hair,'pWave');
+  if(c.hs==='grey')s+=`<ellipse cx="0" cy="${f1(cy-6)}" rx="${f1(r*1.2)}" ry="${f1(r*1.05)}" fill="${c.hair}"/><ellipse cx="0" cy="${f1(cy-6)}" rx="${f1(r*1.2)}" ry="${f1(r*1.05)}" fill="url(#pHairG)"/>`;
+  if(c.hs==='bob')s+=P(`M${-r*1.1} ${cy} L${-r*1.1} ${cy+r*.82} Q${-r*1.1} ${cy+r*1.02} ${-r*.82} ${cy+r*1.02} L${r*.82} ${cy+r*1.02} Q${r*1.1} ${cy+r*1.02} ${r*1.1} ${cy+r*.82} L${r*1.1} ${cy} Z`,c.hair);
+  if(c.hs==='pig'){[-1,1].forEach(d=>{const x=d*r*1.42,y=cy+r*.42;s+=`<g transform="rotate(${d*-18} ${f1(x)} ${f1(y)})"><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r*.44)}" ry="${f1(r*.72)}" fill="${c.hair}"/><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r*.44)}" ry="${f1(r*.72)}" fill="url(#pWave)"/></g>`;
+    const bx=d*r*1.12,by=cy-r*.2;s+=`<path d="M${f1(bx)} ${f1(by)} l${f1(d*r*.4)} ${f1(-r*.26)} l${f1(-d*r*.04)} ${f1(r*.46)} Z M${f1(bx)} ${f1(by)} l${f1(-d*r*.38)} ${f1(-r*.18)} l${f1(d*r*.12)} ${f1(r*.4)} Z" fill="${OC}"/>`})}
+  // legs and shoes
+  if(c.baby){s+=`<ellipse cx="${f1(-bw*.42)}" cy="-8" rx="${f1(bw*.34)}" ry="${f1(r*.2)}" fill="${shade(c.legs,.92)}"/><ellipse cx="${f1(bw*.42)}" cy="-8" rx="${f1(bw*.34)}" ry="${f1(r*.2)}" fill="${shade(c.legs,.92)}"/>`}
+  else{const lw=bw*.46;s+=`<rect x="${f1(-bw*.52)}" y="${f1(-L-6)}" width="${f1(lw)}" height="${f1(L)}" rx="${f1(lw*.25)}" fill="${c.legs}"/><rect x="${f1(bw*.06)}" y="${f1(-L-6)}" width="${f1(lw)}" height="${f1(L)}" rx="${f1(lw*.25)}" fill="${c.legs}"/>`;
+    s+=`<ellipse cx="${f1(-bw*.32)}" cy="-5" rx="${f1(bw*.36)}" ry="${f1(r*.15)}" fill="${INK}"/><ellipse cx="${f1(bw*.32)}" cy="-5" rx="${f1(bw*.36)}" ry="${f1(r*.15)}" fill="${INK}"/>`}
+  if(c.hood)s+=`<ellipse cx="0" cy="${f1(sy+2)}" rx="${f1(r*.95)}" ry="${f1(r*.42)}" fill="${shade(c.top,.8)}"/>`;
+  // neck
+  s+=`<path d="M${f1(-r*.22)} ${f1(cy+r-14)} L${f1(r*.22)} ${f1(cy+r-18)} L${f1(r*.25)} ${f1(sy+8)} L${f1(-r*.2)} ${f1(sy+10)} Z" fill="${c.skin}"/><path d="M${f1(-r*.22)} ${f1(cy+r-14)} L${f1(r*.22)} ${f1(cy+r-18)} L${f1(r*.23)} ${f1(cy+r+2)} L${f1(-r*.22)} ${f1(cy+r+6)} Z" fill="${INK}" opacity=".16"/>`;
+  // torso
+  const xb=c.skirt?bw*1.34:bw;
+  const td=`M${f1(-xb)} ${f1(hipB)} C${f1(-bw-4)} ${f1(sy+r*.6)} ${f1(-bw+6)} ${f1(sy)} ${f1(-bw*.45)} ${f1(sy)} L${f1(bw*.45)} ${f1(sy)} C${f1(bw-6)} ${f1(sy)} ${f1(bw+4)} ${f1(sy+r*.6)} ${f1(xb)} ${f1(hipB)} Z`;
+  s+=P(td,top,c.top==='stripe'?'':c.pat);
+  // outfit details
+  const collar=(col,op)=>`<path d="M${f1(-bw*.45)} ${f1(sy)} Q0 ${f1(sy+r*.36)} ${f1(bw*.45)} ${f1(sy)} L${f1(bw*.55)} ${f1(sy+r*.14)} Q0 ${f1(sy+r*.56)} ${f1(-bw*.55)} ${f1(sy+r*.14)} Z" fill="${col}"${op?` opacity="${op}"`:''}/>`;
+  if(id==='grandma'){s+=P(`M${f1(-bw*.42)} ${f1(sy)} L${f1(-bw*.05)} ${f1(sy+r*1.9)} L${f1(-bw*.62)} ${f1(sy+r*1.1)} Z`,'#552C4A')+P(`M${f1(bw*.42)} ${f1(sy)} L${f1(bw*.05)} ${f1(sy+r*1.9)} L${f1(bw*.62)} ${f1(sy+r*1.1)} Z`,'#552C4A');
+    s+=C(-bw*.28,sy+r*2.1,r*.1,OC)+C(-bw*.28,sy+r*2.6,r*.1,OC);
+    s+=P(`M${f1(-r*.95)} ${f1(sy-r*.2)} Q0 ${f1(sy+r*.6)} ${f1(r*.95)} ${f1(sy-r*.2)} L${f1(r*1.02)} ${f1(sy+r*.32)} Q0 ${f1(sy+r*1.2)} ${f1(-r*1.02)} ${f1(sy+r*.32)} Z`,TE,'pFloral')+P(`M${f1(r*.18)} ${f1(sy+r*.4)} L${f1(r*.72)} ${f1(sy+r*.38)} L${f1(r*.86)} ${f1(sy+r*1.9)} L${f1(r*.32)} ${f1(sy+r*2)} Z`,TE,'pFloral')}
+  if(id==='mom'){s+=P(`M${f1(-r*1.0)} ${f1(sy-r*.25)} Q0 ${f1(sy+r*.65)} ${f1(r*1.0)} ${f1(sy-r*.25)} L${f1(r*1.1)} ${f1(sy+r*.28)} Q0 ${f1(sy+r*1.28)} ${f1(-r*1.1)} ${f1(sy+r*.28)} Z`,BO,'pScarf')+P(`M${f1(-r*.62)} ${f1(sy+r*.45)} L${f1(-r*.1)} ${f1(sy+r*.42)} L${f1(-r*.28)} ${f1(sy+r*2.3)} L${f1(-r*.86)} ${f1(sy+r*2.15)} Z`,'#B5522A','pScarf')}
+  if(id==='dad')s+=collar('#24493A');
+  if(id==='ben')s+=collar(INK);
+  if(id==='lily'||id==='mimi')s+=P(`M${f1(-bw*.62)} ${f1(sy+1)} Q${f1(-bw*.32)} ${f1(sy+r*.6)} 0 ${f1(sy+r*.08)} Q${f1(bw*.32)} ${f1(sy+r*.6)} ${f1(bw*.62)} ${f1(sy+1)} L${f1(bw*.45)} ${f1(sy-3)} L${f1(-bw*.45)} ${f1(sy-3)} Z`,'#F3E8D2');
+  if(id==='leo')s+=`<path d="M${f1(-r*.2)} ${f1(sy+r*.2)} l-2 ${f1(r*.7)} M${f1(r*.2)} ${f1(sy+r*.2)} l2 ${f1(r*.7)}" stroke="${CR}" stroke-width="${f1(r*.07)}" stroke-linecap="round"/>`;
+  if(c.baby)s+=C(0,sy+r*.5,r*.12,'#F3E8D2')+C(0,sy+r*.9,r*.12,'#F3E8D2');
+  // arms
+  const S=d=>[d*(bw-aw*.55),sy+aw*.75];
+  const end=(d)=>{const R=d>0;let E,H;
+    const dn=()=>{E=[d*(bw+aw*.4),(sy+hipB)/2];H=[d*(bw+aw*.2),hipB-aw*.1]};
+    if(pose==='open'){E=[d*(bw+aw*1.5),sy+aw*1.9];H=[d*(bw+aw*2.9),sy+aw*.9]}
+    else if(pose==='hips'){E=[d*(bw+aw*2),(sy+hipB)/2-aw*.4];H=[d*bw*.72,hipB-aw*1.4]}
+    else if(R&&pose==='wave'){E=[bw+aw*1.7,sy+aw*.3];H=[bw+aw*2,sy-r*.95]}
+    else if(R&&pose==='flex'){E=[bw+aw*2.3,sy+aw*1.7];H=[bw+aw*1.5,sy-r*.6]}
+    else if(R&&pose==='point'){E=[bw+aw*1.6,sy+aw*1.6];H=[bw+aw*3.8,sy+aw*1.3]}
+    else if(R&&pose==='heart'){E=[bw+aw*.9,sy+r*.9];H=[bw*.25,sy+r*.55]}
+    else if(!R&&pose==='heart'){E=[-bw-aw*.9,sy+r*.9];H=[-bw*.25,sy+r*.55]}
+    else dn();return [E,H]};
+  [-1,1].forEach(d=>{const s0=S(d),[E,H]=end(d);
+    s+=`<path d="M${f1(s0[0])} ${f1(s0[1])} Q${f1(E[0])} ${f1(E[1])} ${f1(H[0])} ${f1(H[1])}" stroke="${sleeve}" stroke-width="${f1(aw)}" fill="none" stroke-linecap="round"/>`;
+    if(d>0&&pose==='flex')s+=C(bw+aw*1.25,sy+aw*.4,aw*.62,sleeve);
+    s+=C(H[0],H[1],aw*.56,c.skin)});
+  if(pose==='heart')s+=`<path d="M0 ${f1(sy+r*.95)} C${f1(-r*.5)} ${f1(sy+r*.6)} ${f1(-r*.4)} ${f1(sy+r*.15)} 0 ${f1(sy+r*.38)} C${f1(r*.4)} ${f1(sy+r*.15)} ${f1(r*.5)} ${f1(sy+r*.6)} 0 ${f1(sy+r*.95)} Z" fill="${BO}"/>`;
+  // head
+  s+=C(-r*.96,cy+r*.08,r*.2,c.skin)+C(r*.96,cy+r*.08,r*.2,c.skin)+C(0,cy,r,c.skin);
+  s+=`<path d="M${f1(-r*.72)} ${f1(cy+r*.52)} Q0 ${f1(cy+r*1.2)} ${f1(r*.72)} ${f1(cy+r*.52)} Q0 ${f1(cy+r*.98)} ${f1(-r*.72)} ${f1(cy+r*.52)} Z" fill="${INK}" opacity=".08"/>`;
+  // front hair
+  if(c.hs==='curly'){const k=r/70;for(let a=-180;a<=0;a+=18){const t=a*Math.PI/180;s+=C(Math.cos(t)*(r+2),cy-6*k+Math.sin(t)*(r+4),(a%36===0?24:20)*k,c.hair)}
+    [[-30,-60,24],[0,-70,26],[30,-58,24],[-14,-40,18],[18,-42,18]].forEach(([x,y,q])=>s+=C(x*k,cy+y*k,q*k,c.hair));
+    for(let i=0;i<8;i++){const t=(-170+i*22)*Math.PI/180,x=Math.cos(t)*(r+4),y=cy-6*k+Math.sin(t)*(r+6);s+=`<path d="M${f1(x-8*k)} ${f1(y+3*k)} q${f1(8*k)} ${f1(-12*k)} ${f1(16*k)} 0" stroke="#6A4C40" stroke-width="${f1(3.5*k)}" fill="none" stroke-linecap="round"/>`}}
+  if(c.hs==='grey'){const k=r/70;for(let a=-190;a<=10;a+=20){const t=a*Math.PI/180,x=Math.cos(t)*(r+2),y=cy-6*k+Math.sin(t)*(r+4),q=(Math.abs(a)%40===10?23:20)*k;s+=C(x,y,q,c.hair)+`<path d="M${f1(x-q*.45)} ${f1(y+q*.1)} a${f1(q*.42)} ${f1(q*.42)} 0 1 1 ${f1(q*.42)} ${f1(q*.4)} a${f1(q*.2)} ${f1(q*.2)} 0 1 1 ${f1(-q*.05)} ${f1(-q*.4)}" stroke="#7E7C78" stroke-width="${f1(3.2*k)}" fill="none" stroke-linecap="round"/>`}
+    [[-30,-60,24],[0,-70,26],[30,-58,24],[-14,-40,18],[18,-42,18]].forEach(([x,y,q])=>{s+=C(x*k,cy+y*k,q*k,c.hair)+`<path d="M${f1(x*k-q*k*.45)} ${f1(cy+y*k+q*k*.1)} a${f1(q*k*.42)} ${f1(q*k*.42)} 0 1 1 ${f1(q*k*.42)} ${f1(q*k*.4)} a${f1(q*k*.2)} ${f1(q*k*.2)} 0 1 1 ${f1(-q*k*.05)} ${f1(-q*k*.4)}" stroke="#7E7C78" stroke-width="${f1(3.2*k)}" fill="none" stroke-linecap="round"/>`})}
+  if(c.hs==='geo'){const k=r/80,p=(a)=>a.map(([x,y])=>`${f1(x*k)} ${f1(cy+y*k)}`).join(' L');
+    s+=`<path d="M${p([[-86,-6],[-80,-62],[-40,-98],[30,-104],[78,-72],[88,-10],[64,-44],[10,-56],[-30,-48],[-64,-30]])} Z" fill="${c.hair}"/><path d="M${p([[-40,-98],[30,-104],[10,-56],[-30,-48]])} Z" fill="#3A3646"/><path d="M${p([[30,-104],[78,-72],[64,-44],[10,-56]])} Z" fill="#2C2A38"/>`}
+  if(c.hs==='wavy'){const k=r/82,q=(x,y)=>`${f1(x*k)} ${f1(cy+y*k)}`;
+    s+=P(`M${q(-90,12)} C${q(-94,-72)} ${q(-22,-108)} ${q(40,-94)} C${q(92,-82)} ${q(104,-30)} ${q(92,22)} C${q(72,-28)} ${q(22,-50)} ${q(-30,-40)} C${q(-56,-30)} ${q(-76,-10)} ${q(-90,12)} Z`,c.hair,'pWave')+P(`M${q(-90,5)} C${q(-110,50)} ${q(-84,80)} ${q(-100,120)} C${q(-78,100)} ${q(-70,60)} ${q(-80,20)} Z`,'#7A321C')}
+  if(c.hs==='pig'){s+=P(`M${f1(-r-4)} ${f1(cy+6)} A${f1(r+4)} ${f1(r+4)} 0 0 1 ${f1(r+4)} ${f1(cy+6)} Q${f1(r*.5)} ${f1(cy-r*.6)} 0 ${f1(cy-r*.5)} Q${f1(-r*.5)} ${f1(cy-r*.6)} ${f1(-r-4)} ${f1(cy+6)} Z`,c.hair,'pWave')+`<path d="M0 ${f1(cy-r-3)} L0 ${f1(cy-r*.5)}" stroke="#6E2E1A" stroke-width="${f1(r*.06)}"/>`}
+  if(c.hs==='short'){s+=P(`M${f1(-r-3)} ${f1(cy+2)} A${f1(r+3)} ${f1(r+3)} 0 0 1 ${f1(r+3)} ${f1(cy+2)} L${f1(r*.8)} ${f1(cy-r*.3)} L${f1(r*.55)} ${f1(cy-r*.16)} L${f1(r*.3)} ${f1(cy-r*.36)} L0 ${f1(cy-r*.2)} L${f1(-r*.3)} ${f1(cy-r*.36)} L${f1(-r*.55)} ${f1(cy-r*.16)} L${f1(-r*.8)} ${f1(cy-r*.3)} Z`,c.hair)+`<path d="M${f1(-r*.5)} ${f1(cy-r*.8)} Q0 ${f1(cy-r*1.05)} ${f1(r*.5)} ${f1(cy-r*.8)}" stroke="#fff" stroke-opacity=".18" stroke-width="${f1(r*.1)}" fill="none" stroke-linecap="round"/>`}
+  if(c.hs==='bob'){s+=P(`M${f1(-r-5)} ${f1(cy+r*.15)} C${f1(-r-5)} ${f1(cy-r*1.15)} ${f1(r+5)} ${f1(cy-r*1.15)} ${f1(r+5)} ${f1(cy+r*.15)} L${f1(r*.8)} ${f1(cy+r*.15)} L${f1(r*.8)} ${f1(cy-r*.3)} L${f1(-r*.8)} ${f1(cy-r*.3)} L${f1(-r*.8)} ${f1(cy+r*.15)} Z`,c.hair)+`<path d="M${f1(-r*.45)} ${f1(cy-r*.72)} Q0 ${f1(cy-r*.95)} ${f1(r*.45)} ${f1(cy-r*.72)}" stroke="#fff" stroke-opacity=".2" stroke-width="${f1(r*.1)}" fill="none" stroke-linecap="round"/>`}
+  if(c.hs==='tuft')s+=`<path d="M${f1(-r*.05)} ${f1(cy-r+2)} Q0 ${f1(cy-r*1.45)} ${f1(r*.28)} ${f1(cy-r*1.2)}" stroke="${c.hair}" stroke-width="${f1(r*.14)}" fill="none" stroke-linecap="round"/><path d="M${f1(-r*.25)} ${f1(cy-r*.96)} Q${f1(-r*.2)} ${f1(cy-r*1.25)} ${f1(r*.02)} ${f1(cy-r*1.12)}" stroke="${c.hair}" stroke-width="${f1(r*.1)}" fill="none" stroke-linecap="round"/>`;
+  // face
+  const e=r*.36,ey=cy+r*.04,sw=f1(r*.07);
+  const arcEye=(x)=>`<path d="M${f1(x-r*.13)} ${f1(ey+2)} Q${f1(x)} ${f1(ey-r*.13)} ${f1(x+r*.13)} ${f1(ey+2)}" stroke="${INK}" stroke-width="${sw}" fill="none" stroke-linecap="round"/>`;
+  const bigEye=(x,dy)=>C(x,ey,r*.17,CR)+C(x,ey+(dy||0)+r*.02,r*.1,INK)+C(x+r*.04,ey+(dy||0)-r*.03,r*.035,'#fff');
+  const dotEye=(x,dy)=>C(x,ey+(dy||0),r*.075,INK);
+  if(mood==='tease'){s+=arcEye(-e)+arcEye(e)+`<path d="M${f1(-e-r*.16)} ${f1(ey-r*.3)} L${f1(-e+r*.12)} ${f1(ey-r*.24)} M${f1(e-r*.12)} ${f1(ey-r*.36)} L${f1(e+r*.16)} ${f1(ey-r*.44)}" stroke="${c.hair}" stroke-width="${f1(r*.08)}" stroke-linecap="round"/>`}
+  else if(mood==='sad'){s+=(c.eyes==='big'?bigEye(-e,r*.03)+bigEye(e,r*.03):dotEye(-e,r*.04)+dotEye(e,r*.04))+`<path d="M${f1(-e-r*.15)} ${f1(ey-r*.2)} L${f1(-e+r*.12)} ${f1(ey-r*.32)} M${f1(e+r*.15)} ${f1(ey-r*.2)} L${f1(e-r*.12)} ${f1(ey-r*.32)}" stroke="${c.brows||shade(c.hair,.9)}" stroke-width="${f1(r*.07)}" stroke-linecap="round"/>`}
+  else{s+=c.eyes==='big'?bigEye(-e)+bigEye(e):c.eyes==='dots'?dotEye(-e)+dotEye(e):arcEye(-e)+arcEye(e);
+    if(c.brows)s+=`<path d="M${f1(-e-r*.15)} ${f1(ey-r*.26)} L${f1(-e+r*.14)} ${f1(ey-r*.3)} M${f1(e+r*.15)} ${f1(ey-r*.26)} L${f1(e-r*.14)} ${f1(ey-r*.3)}" stroke="${c.brows}" stroke-width="${f1(r*.08)}" stroke-linecap="round"/>`}
+  s+=C(-r*.55,cy+r*.33,r*.17,'#E0745A','',' opacity=".5"')+C(r*.55,cy+r*.33,r*.17,'#E0745A','',' opacity=".5"');
+  s+=`<path d="M${f1(-r*.04)} ${f1(cy+r*.12)} L${f1(r*.1)} ${f1(cy+r*.3)} L${f1(-r*.06)} ${f1(cy+r*.32)}" stroke="${INK}" stroke-opacity=".35" stroke-width="${f1(r*.05)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const my=cy+r*.47;
+  if(mood==='happy')s+=`<path d="M${f1(-r*.3)} ${f1(my)} Q0 ${f1(my+r*.34)} ${f1(r*.3)} ${f1(my)} Z" fill="#7E2A2A"/><path d="M${f1(-r*.22)} ${f1(my+r*.03)} Q0 ${f1(my+r*.09)} ${f1(r*.22)} ${f1(my+r*.03)} L${f1(r*.18)} ${f1(my)} L${f1(-r*.18)} ${f1(my)} Z" fill="${CR}"/>`;
+  if(mood==='tease')s+=`<path d="M${f1(-r*.34)} ${f1(my-2)} Q0 ${f1(my+r*.46)} ${f1(r*.34)} ${f1(my-2)} Z" fill="#7E2A2A"/><path d="M${f1(-r*.16)} ${f1(my+r*.28)} Q0 ${f1(my+r*.14)} ${f1(r*.16)} ${f1(my+r*.28)} Q0 ${f1(my+r*.4)} ${f1(-r*.16)} ${f1(my+r*.28)} Z" fill="#D9646A"/><path d="M${f1(-r*.26)} ${f1(my+r*.02)} L${f1(r*.26)} ${f1(my+r*.02)} L${f1(r*.2)} ${f1(my-1)} L${f1(-r*.2)} ${f1(my-1)} Z" fill="${CR}"/>`;
+  if(mood==='ok')s+=`<path d="M${f1(-r*.2)} ${f1(my+r*.06)} Q0 ${f1(my+r*.16)} ${f1(r*.2)} ${f1(my+r*.06)}" stroke="${INK}" stroke-width="${sw}" fill="none" stroke-linecap="round"/>`;
+  if(mood==='sad')s+=`<path d="M${f1(-r*.22)} ${f1(my+r*.2)} Q0 ${f1(my-r*.02)} ${f1(r*.22)} ${f1(my+r*.2)}" stroke="${INK}" stroke-width="${sw}" fill="none" stroke-linecap="round"/><path d="M${f1(e+r*.06)} ${f1(ey+r*.2)} q${f1(r*.08)} ${f1(r*.18)} 0 ${f1(r*.26)} q${f1(-r*.08)} ${f1(-r*.08)} 0 ${f1(-r*.26)} Z" fill="#3E7CB8"/>`;
+  if(c.dimples&&mood!=='sad')s+=`<path d="M${f1(-r*.42)} ${f1(my-1)} q${f1(-r*.05)} ${f1(r*.08)} 0 ${f1(r*.16)} M${f1(r*.42)} ${f1(my-1)} q${f1(r*.05)} ${f1(r*.08)} 0 ${f1(r*.16)}" stroke="${INK}" stroke-opacity=".6" stroke-width="${f1(r*.05)}" fill="none" stroke-linecap="round"/>`;
+  if(c.glasses==='round')s+=`<circle cx="${f1(-e)}" cy="${f1(ey)}" r="${f1(r*.29)}" fill="#fff" fill-opacity=".22" stroke="${INK}" stroke-width="${sw}"/><circle cx="${f1(e)}" cy="${f1(ey)}" r="${f1(r*.29)}" fill="#fff" fill-opacity=".22" stroke="${INK}" stroke-width="${sw}"/><path d="M${f1(-e+r*.29)} ${f1(ey)} Q0 ${f1(ey-r*.08)} ${f1(e-r*.29)} ${f1(ey)} M${f1(-e-r*.29)} ${f1(ey)} L${f1(-r*.92)} ${f1(ey-r*.05)} M${f1(e+r*.29)} ${f1(ey)} L${f1(r*.92)} ${f1(ey-r*.05)}" stroke="${INK}" stroke-width="${sw}" fill="none"/>`;
+  if(c.glasses==='rect')s+=`<rect x="${f1(-e-r*.26)}" y="${f1(ey-r*.2)}" width="${f1(r*.52)}" height="${f1(r*.4)}" rx="${f1(r*.11)}" fill="#fff" fill-opacity=".22" stroke="${INK}" stroke-width="${sw}"/><rect x="${f1(e-r*.26)}" y="${f1(ey-r*.2)}" width="${f1(r*.52)}" height="${f1(r*.4)}" rx="${f1(r*.11)}" fill="#fff" fill-opacity=".22" stroke="${INK}" stroke-width="${sw}"/><path d="M${f1(-e+r*.26)} ${f1(ey)} Q0 ${f1(ey-r*.08)} ${f1(e-r*.26)} ${f1(ey)}" stroke="${INK}" stroke-width="${sw}" fill="none"/>`;
+  if(c.ear)s+=C(-r*.96,cy+r*.36,r*.09,OC)+C(r*.96,cy+r*.36,r*.09,OC);
+  if(id==='grandma')s+=C(-r*.96,cy+r*.4,r*.09,OC);
+  if(c.plain)s+=`<text x="0" y="${f1(cy+r*.3)}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${f1(r)}" fill="${CR}">?</text>`;
+  return `<g filter="url(#cut)">${s}</g>`;
+}
+const place=(id,x,gy,s,o,gid,cls)=>`<g${gid?` id="${gid}"`:''}${cls?` class="${cls}"`:''} transform="translate(${x} ${gy}) scale(${s})">${charG(id,o)}</g>`;
+function bust(id,o){o=o||{};const c=CAST[id],r=c.r,cy=-c.h+r,z=o.zoom||2.15;
+  const vb=o.eyes?`${f1(-r*1.2)} ${f1(cy-r*.62)} ${f1(r*2.4)} ${f1(r*1.5)}`:`${f1(-r*z)} ${f1(cy-r*(z-.4))} ${f1(r*z*2)} ${f1(r*z*2)}`;
+  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" ${o.cls?`class="${o.cls}"`:''} role="img" aria-label="${o.label||c.name}">${charG(id,o)}</svg>`}
+function fullSvg(id,o){o=o||{};const c=CAST[id],r=c.r,h=c.h;
+  return `<svg viewBox="${f1(-r*3.2)} ${f1(-h-r*1.1)} ${f1(r*6.4)} ${f1(h+r*1.3)}" preserveAspectRatio="xMidYMax meet" ${o.cls?`class="${o.cls}"`:''} role="img" aria-label="${o.label||c.name}">${charG(id,o)}</svg>`}
+
+/* ===== paper scenes (1600x900) ===== */
+let _sd=11;const rnd=()=>{_sd=(_sd*16807)%2147483647;return (_sd-1)/2147483646};
+const G=s=>`<g filter="url(#cut)">${s}</g>`;
+const leaf=(x,y,l,a,f)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})"><path d="M0 0 C${f1(l*.3)} ${f1(-l*.3)} ${f1(l*.7)} ${f1(-l*.3)} ${f1(l)} 0 C${f1(l*.7)} ${f1(l*.3)} ${f1(l*.3)} ${f1(l*.3)} 0 0 Z" fill="${f}"/><path d="M${f1(l*.08)} 0 L${f1(l*.9)} 0" stroke="#F3E8D2" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/></g>`;
+function foliage(seed,spots){_sd=seed;const LC=[FO,'#3E7558',TE,OC,BO,'#24375E',PL];let s='';
+  spots.forEach(([x0,x1,n,dir])=>{for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),y=845+rnd()*70,l=60+rnd()*70,a=dir*(-20-rnd()*70);s+=leaf(x,y,l,a,LC[Math.floor(rnd()*7)])}});return G(s)}
+const sky=(c)=>`<rect width="1600" height="900" fill="${c||'#EFE2C4'}"/><rect width="1600" height="900" fill="url(#pTiny)"/>`;
+const cloud=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k||1})" d="M0 60 C0 20 55 10 75 40 C90 0 160 0 170 50 C210 45 225 90 190 100 L20 100 C-15 100 -20 65 0 60 Z" fill="#F8F0DF"/>`;
+const sun=(x,y,R)=>G(C(x,y,R,OC)+C(x,y,R,'url(#pDotsDark)')+C(x,y,R*.83,'#E2B24E')+C(x,y,R*.66,OC)+C(x,y,R*.66,'url(#pRings)')+C(x,y,R*.48,'#E2B24E'));
+const confettiDots=()=>G([[420,120,9,BO],[1180,90,7,TE],[1500,300,8,OC],[90,360,7,PL],[1080,200,5,FO],[560,70,6,OC]].map(([x,y,r,f])=>C(x,y,r,f)).join(''));
+function sceneHills(chars,o){o=o||{};let s=sky(o.sky)+G(cloud(110,150)+cloud(700,90,.8)+cloud(1350,130,.9))+confettiDots()+sun(o.sx||1150,o.sy||690,o.sr||430);
+  s+=G(P('M0 912 L0 470 L470 352 L980 520 L1600 380 L1600 912 Z','#24375E','pDots'));
+  let tr='';for(let i=0;i<9;i++){const x=70+i*62,y=640-i*19.5;tr+=`<path d="M${x} ${y-4} L${x+14} ${y-46} L${x+28} ${y-4} Z" fill="${FO}"/><rect x="${x+12}" y="${y-6}" width="4" height="10" fill="#5A3A22"/>`}
+  s+=G(P('M0 912 L0 640 L720 470 L1600 690 L1600 912 Z','#C99434','pStripeH')+tr)+G(P('M0 912 L0 700 L1600 780 L1600 912 Z',FO,'pLeaf'))+G(P('M0 912 L0 830 L1050 650 L1600 590 L1600 912 Z','#3E7558','pDots'));
+  return wrapScene(s+chars+foliage(7,[[-20,260,12,1],[1340,1620,12,-1]]))}
+function sceneHome(chars){let s=`<rect width="1600" height="900" fill="#E9D8BA"/><rect width="1600" height="760" fill="url(#pWall)"/>`;
+  s+=G(`<rect x="0" y="600" width="1600" height="170" fill="#D9C29A"/><rect x="0" y="600" width="1600" height="14" fill="#C4A877"/>`);
+  s+=G(`<rect x="0" y="760" width="1600" height="140" fill="#A8713F"/><rect x="0" y="760" width="1600" height="140" fill="url(#pWood)"/>`);
+  s+=G(`<rect x="1170" y="110" width="300" height="340" rx="16" fill="${CR}"/><rect x="1192" y="132" width="256" height="296" rx="8" fill="#BFD4E6"/>`+C(1380,250,44,OC)+P('M1192 428 L1192 340 L1300 300 L1448 360 L1448 428 Z','#3E7558')+`<rect x="1316" y="132" width="8" height="296" fill="${CR}"/><rect x="1192" y="276" width="256" height="8" fill="${CR}"/>`);
+  s+=G(P('M1150 96 L1240 96 C1220 220 1250 330 1210 470 L1150 470 Z',BO,'pScarf')+P('M1490 96 L1400 96 C1420 220 1390 330 1430 470 L1490 470 Z',BO,'pScarf')+`<rect x="1130" y="86" width="380" height="16" rx="8" fill="${INK}"/>`);
+  s+=G(`<rect x="120" y="150" width="190" height="150" rx="10" fill="${CR}"/><rect x="134" y="164" width="162" height="122" fill="#EFE2C4"/>`+P('M134 286 L134 240 L200 210 L296 250 L296 286 Z',FO)+C(250,205,18,BO)+`<rect x="340" y="190" width="120" height="150" rx="10" fill="${CR}"/><rect x="352" y="202" width="96" height="126" fill="${TE}"/><rect x="352" y="202" width="96" height="126" fill="url(#pLeaf)"/>`+C(400,250,22,'#F2CDB5'));
+  s+=G(`<ellipse cx="800" cy="840" rx="560" ry="50" fill="${TE}"/><ellipse cx="800" cy="840" rx="560" ry="50" fill="url(#pDots)"/>`);
+  s+=G(`<path d="M1480 760 L1580 760 L1566 860 L1494 860 Z" fill="${BO}"/>`+[[1530,700,90,-100,FO],[1530,720,80,-60,'#3E7558'],[1530,720,80,-130,TE],[1530,700,70,-80,'#3E7558']].map(([x,y,l,a,f])=>leaf(x,y,l,a,f)).join(''));
+  return wrapScene(s+chars)}
+function scenePark(chars,o){o=o||{};let s=sky()+G(cloud(560,100,.8)+cloud(1000,160,.7))+sun(1430,170,90);
+  s+=G(P('M0 760 L0 560 L520 470 L1050 580 L1600 480 L1600 760 Z','#24375E','pDots'))+G(P('M0 760 L0 640 L800 560 L1600 650 L1600 760 Z','#C99434','pStripeH'));
+  s+=G(P('M0 912 L0 700 C400 670 1100 690 1600 680 L1600 912 Z','#3E7558','pLeaf'))+G(P('M0 912 L0 800 C500 780 1100 800 1600 790 L1600 912 Z',FO,'pDots'));
+  if(o.tree!==false)s+=G(`<path d="M150 760 L160 430 L196 430 L206 760 Z" fill="#6A4126"/>`+C(178,380,120,FO,'pLeaf')+C(90,440,80,'#3E7558','pDots')+C(270,430,86,TE,'pLeaf')+C(180,290,80,'#3E7558','pLeaf'));
+  if(o.slide)s+=G(`<rect x="1290" y="450" width="16" height="320" fill="${OC}"/><rect x="1370" y="450" width="16" height="320" fill="${OC}"/>`+[0,1,2,3,4,5].map(i=>`<rect x="1296" y="${490+i*48}" width="84" height="10" rx="5" fill="${OC}"/>`).join('')+`<rect x="1280" y="438" width="120" height="22" rx="8" fill="${BO}"/>`+P('M1392 448 C1470 470 1490 600 1600 740 L1600 780 L1570 780 C1480 640 1450 520 1386 480 Z',BO,'pStripeH'));
+  if(o.flowers!==false){_sd=3;let fl='';for(let i=0;i<10;i++){const x=320+rnd()*1000,y=715+rnd()*60;fl+=`<path d="M${f1(x)} ${f1(y)} l0 24" stroke="${FO}" stroke-width="4"/>`+C(x,y,9,[BO,OC,'#F2CDB5',PL][i%4])+C(x,y,3.5,CR)}s+=G(fl)}
+  return wrapScene(s+chars+foliage(21,[[-20,240,10,1],[1380,1620,10,-1]]))}
+function sceneNight(chars){let s=sky('#1E2B4A');_sd=9;let st='';for(let i=0;i<40;i++)st+=C(rnd()*1600,rnd()*480,1.5+rnd()*2.5,'#F1DDA8','',` opacity="${f1(.4+rnd()*.6)}"`);s+=st;
+  s+=G(C(1360,170,80,'#F1DDA8')+C(1392,150,72,'#1E2B4A'));
+  s+=G(P('M0 912 L0 560 L520 470 L1050 600 L1600 500 L1600 912 Z','#2B3A5C','pDots'))+G(P('M0 912 L0 700 L800 620 L1600 720 L1600 912 Z','#344670','pStripeH'))+G(P('M0 912 L0 820 C500 790 1100 810 1600 790 L1600 912 Z','#24375E','pLeaf'));
+  return wrapScene(s+chars+foliage(5,[[-20,240,10,1],[1380,1620,10,-1]]))}
+const wrapScene=s=>`<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}<rect width="1600" height="900" filter="url(#noise)" opacity=".16" style="mix-blend-mode:multiply" pointer-events="none"/></svg>`;
+
+/* ===== paper icons ===== */
+const ICON={
+  heart:G(P('M60 104C18 76 8 52 24 34c14-14 30-10 36 4 6-14 22-18 36-4 16 18 6 42-36 70z',BO,'pDots')+C(48,56,4,INK)+C(72,56,4,INK)+`<path d="M48 70q12 10 24 0" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`),
+  plain_heart:G(P('M60 104C18 76 8 52 24 34c14-14 30-10 36 4 6-14 22-18 36-4 16 18 6 42-36 70z',BO,'pDots')),
+  grow:G(`<path d="M60 96V46" stroke="${TE}" stroke-width="6" stroke-linecap="round"/>`+P('M60 62C40 62 30 48 32 34c16 0 28 12 28 28z',TE,'pLeafV')+P('M60 54c18 0 30-12 28-28-16 0-28 12-28 28z','#45B89F','pLeafV')+P('M36 94h48l-6 20H42z',BO,'pStripeH')),
+  dumbbell:G(`<rect x="26" y="54" width="68" height="12" rx="6" fill="${INK}"/>`+`<rect x="12" y="36" width="20" height="48" rx="8" fill="${TE}"/><rect x="88" y="36" width="20" height="48" rx="8" fill="${TE}"/><rect x="2" y="46" width="12" height="28" rx="6" fill="${TE}"/><rect x="106" y="46" width="12" height="28" rx="6" fill="${TE}"/>`),
+  teeth:G(P('M18 50q42-32 84 0q0 42-42 48q-42-6-42-48z',BO)+`<path d="M30 52h60v14q-30 8-60 0z" fill="#fff"/><path d="M45 52v16M60 52v18M75 52v16" stroke="${INK}" stroke-opacity=".5" stroke-width="3"/>`+C(92,28,7,'#F1DDA8')+`<path d="M92 16v24M80 28h24" stroke="#F1DDA8" stroke-width="3"/>`),
+  ruler:G(`<rect x="44" y="6" width="34" height="108" rx="6" fill="#F1DDA8"/>`+[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="44" y="${14+i*11}" width="${i%2?10:18}" height="3" fill="${INK}"/>`).join('')+`<path d="M92 100V60" stroke="${TE}" stroke-width="5" stroke-linecap="round"/><path d="M86 52l6-14 6 14z" fill="${TE}"/>`)
+};
+const icon=(k,lab)=>`<svg viewBox="-6 -6 132 132" role="img" aria-label="${lab||k}">${ICON[k]}</svg>`;
+const feelFace=(m)=>{let s=C(75,75,62,OC,'pDotsDark')+C(43,88,10,'#E0745A','',' opacity=".5"')+C(107,88,10,'#E0745A','',' opacity=".5"')+C(53,65,7,INK)+C(97,65,7,INK);
+  if(m==='happy')s+=`<path d="M49 91q26 28 52 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  if(m==='sad')s+=`<path d="M51 109q24-22 48 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M97 77q6 14 0 18q-6-4 0-18z" fill="#3E7CB8"/>`;
+  if(m==='angry')s+=`<path d="M51 107h48M41 45l22 10M109 45l-22 10" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  return `<svg viewBox="-6 -6 162 162" aria-hidden="true">${G(s)}</svg>`};
+
+/* ===== helpers ===== */
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E2B4A"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#1E2B4A" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+const spk=(en,zh,cls)=>`<button class="spk ${cls||''}" data-en="${esc(en||'')}" data-zh="${esc(zh||'')}" aria-label="Listen${en?': '+esc(en):''}">${SPK}</button>`;
+const nb=(id,x,y,w,o)=>bust(id,o).replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w}" `);
+const wrapRise=(s,i)=>`<g class="rise" style="--i:${i}">${s}</g>`;
+const tapG=(id,inner,lab)=>`<g class="tapc" data-p="${id}" tabindex="0" role="button" aria-label="${esc(lab)}">${inner}</g>`;
+let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* ===== speech ===== */
+const synth=window.speechSynthesis;let voices=[];
+const loadV=()=>{try{voices=synth.getVoices()||[]}catch(e){}};
+if(synth){loadV();try{synth.onvoiceschanged=loadV}catch(e){}}
+const pickV=lang=>{const l=lang.toLowerCase();return voices.find(v=>v.lang.toLowerCase().replace('_','-')===l)||(l.startsWith('zh')?voices.find(v=>/zh[-_](tw|hk)|cmn/i.test(v.lang)):null)||voices.find(v=>v.lang.toLowerCase().startsWith(l.slice(0,2)))};
+let warnedZh=false;
+function speak(parts,btn){
+  if(!synth||!window.SpeechSynthesisUtterance){toast('Audio isn’t available in this browser.');return}
+  try{synth.cancel();$$('.spk.playing').forEach(b=>b.classList.remove('playing'));
+    const list=parts.filter(p=>p[0]);if(!list.length)return;if(btn)btn.classList.add('playing');
+    list.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p[0]);u.lang=p[1];const v=pickV(p[1]);if(v)u.voice=v;
+      if(p[1].startsWith('zh')&&!v&&voices.length&&!warnedZh){warnedZh=true;toast('No Mandarin voice on this device, so Chinese may not play.')}
+      u.rate=p[1].startsWith('zh')?.8:.85;if(i===list.length-1)u.onend=u.onerror=()=>btn&&btn.classList.remove('playing');synth.speak(u)});
+    setTimeout(()=>btn&&btn.classList.remove('playing'),9000);
+  }catch(e){toast('Audio isn’t available here.')}}
+const sayEZ=(en,zh,btn)=>speak(en?[[en,'en-US']]:[[zh,'zh-TW']],btn);
+document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(!b)return;e.stopPropagation();e.preventDefault();sayEZ(b.dataset.en,b.dataset.zh,b)},true);
+
+/* ===== confetti ===== */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(e){if(RM)return;const st=$('#stage'),R=st.getBoundingClientRect(),sc=R.width/1600;
+  const cx=e&&e.clientX!=null?e.clientX:R.left+R.width/2,cy=e&&e.clientY!=null?e.clientY:R.top+R.height/2;
+  const x=(cx-R.left)/sc,y=(cy-R.top)/sc,Cs=[BO,OC,TE,'#3E5C8A',PL,FO];
+  for(let i=0;i<28;i++){const d=document.createElement('span');d.className='conf';d.style.left=x+'px';d.style.top=y+'px';d.style.background=Cs[i%6];if(i%3===0)d.style.borderRadius='50%';st.appendChild(d);
+    const a=Math.random()*Math.PI*2,v=120+Math.random()*240;
+    d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+180}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>d.remove()}}
+const jiggle=(el,cls)=>{el.classList.remove(cls);void el.getBoundingClientRect();el.classList.add(cls)};
+
+/* ===== content ===== */
+const STAR='<svg class="star" viewBox="0 0 72 72" aria-hidden="true"><path d="M36 6l9 19 21 3-15 14 4 21-19-10-19 10 4-21L6 28l21-3z" stroke-linejoin="round"/></svg>';
+const famLine={grandma:['This is Grandma.','這是奶奶。'],dad:['This is Dad.','這是爸爸。'],mom:['This is Mom.','這是媽媽。'],ben:['This is Ben. He is the big brother.','這是哥哥 Ben。'],lily:['This is Lily. She is the little sister.','這是妹妹 Lily。']};
+
+const SL=[];
+
+/* 1 cover */
+SL.push({notes:'Welcome! Today’s big idea: some things come from our families, some come from our choices, and everyone grows in their own way. Meet our paper family: Grandma, Dad, Mom, Ben and Lily. 40 minutes · Week 14 (Nov. 30 – Dec. 4).',
+html:()=>sceneHills([['dad',960,1090,1.85,{}],['mom',1140,1090,1.85,{}],['grandma',800,1090,1.85,{}],['lily',1470,1090,1.85,{pose:'wave'}],['ben',1310,1090,1.85,{}]].map(([id,x,g,s,o],i)=>wrapRise(place(id,x,g,s,o),i)).join(''))+
+`<div class="ab paper card col a" style="left:70px;top:96px;width:650px;padding:34px 38px;transform:rotate(-1.2deg);gap:16px">
+<span class="tag">Health 3 · Week 14</span>
+<h1 style="font-size:84px">Everyone Grows Differently</h1>
+<div class="row" style="gap:16px"><p class="zh" style="font-size:48px">每個人長大都不一樣</p>${spk('Everyone grows differently.','每個人長大都不一樣。')}</div>
+<p class="py">Měi gè rén zhǎngdà dōu bù yíyàng</p>
+<p style="font-size:26px;color:var(--soft)">Unit 2 · The Symphony of Life 生命的樂章</p>
+<div><button class="btn och" data-go="1">Let’s grow!</button></div></div>`});
+
+/* 2 meet the family */
+const MEET=[['grandma',230],['dad',470],['mom',720],['ben',960],['lily',1175]];
+SL.push({notes:'Meet the family. Tap each person to hear “This is ___.” Students repeat. Ask: “Who is Ben’s grandma? Who is Lily’s mom?” Grandma is Dad’s mom. Ben and Lily will be our clue detectives all lesson.',
+html:()=>sceneHome(MEET.map(([id,x],i)=>wrapRise(tapG(id,place(id,x,800,1.3,{pose:id==='lily'?'wave':'down'}),CAST[id].name),i)).join(''))+
+`<div class="ab col a" style="left:90px;top:56px;gap:10px"><span class="tag">Meet the family</span><h2>This is my family!</h2><p class="paper" style="font-size:26px;padding:6px 18px;align-self:flex-start">Tap a person to hear.</p></div>`+
+MEET.map(([id,x])=>`<button class="ab pill" style="left:${x}px;top:818px" data-p="${id}">${CAST[id].name} <span class="zh">${CAST[id].zh}</span></button>`).join(''),
+bind:el=>{const go=(id,t)=>{const [en,zh]=famLine[id];sayEZ(en,zh);$$('.pill',el).forEach(p=>p.classList.toggle('lit',p.dataset.p===id));const g=$(`g[data-p="${id}"]`,el);if(g)jiggle(g,'bounce')};
+  $$('[data-p]',el).forEach(n=>{n.addEventListener('click',()=>go(n.dataset.p));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(n.dataset.p)}})})}});
+
+/* 3 goals */
+const GOALS=[['Say: “I have ___ like my ___.”','I have curly hair like my grandma.','我和奶奶一樣有捲髮。'],['Say: “This is from my family” or “This is from my choices.”','This is from my family. This is from my choices.','這是遺傳。這是我的選擇。'],['Say: “Everyone grows differently.” 每個人長大都不一樣。','Everyone grows differently.','每個人長大都不一樣。'],['Use kind words when a friend feels sad about their body.','It’s OK to be different!','不一樣也沒關係！']];
+SL.push({cls:'sage dots',notes:'Read each “I can” line aloud (tap the speaker); students repeat. Tap a card to give it a star when the class can do it. Come back here at the end for a thumbs check.',
+html:()=>`<div class="pad"><span class="tag a">Success criteria</span><h2 class="a" style="--i:1">Today I can…</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:6px">${GOALS.map(([t,en,zh],i)=>`<div class="paper goal a" style="--i:${i+2}" role="button" tabindex="0" aria-pressed="false">${STAR}<span class="txt">${t}</span>${spk(en,zh,'sm')}</div>`).join('')}</div>
+<p class="a" style="--i:6;color:var(--soft);font-size:26px">Tap a card to give it a star.</p></div>
+<div class="ab pop" style="right:80px;bottom:10px;width:250px;height:330px;--i:5">${fullSvg('lily',{pose:'wave'})}</div><div class="ab pop" style="right:300px;bottom:10px;width:250px;height:350px;--i:6">${fullSvg('ben',{pose:'heart'})}</div>`,
+bind:el=>$$('.goal',el).forEach(b=>{const t=e=>{const d=b.classList.toggle('done');b.setAttribute('aria-pressed',d);if(d)confetti(e)};b.addEventListener('click',t);b.addEventListener('keydown',e=>{if(e.key==='Enter'){t()}})})});
+
+/* 4 warm-up */
+SL.push({notes:'0–5 min. Quick Week 13 review. Ask “Who is taller? Who is stronger?” Students answer with W13 words, then tap Ben or Lily to check.',
+html:()=>scenePark(wrapRise(tapG('ben',place('ben',600,830,1.5,{}),'Ben'),0)+wrapRise(tapG('lily',place('lily',880,830,1.5,{pose:'flex'}),'Lily'),1),{flowers:true})+
+`<div class="ab col a" style="left:90px;top:56px;gap:10px"><span class="tag">Warm-up · Week 13 review</span><h2>Who is taller? Who is stronger?</h2><p class="paper" style="font-size:26px;padding:6px 18px;align-self:flex-start">Tap Ben or Lily to check.</p></div>
+<div class="ab bubble hide" id="bB" style="left:440px;top:300px;--tx:150px">Ben is taller. ${spk('Ben is taller.','Ben 比較高。','sm')}</div>
+<div class="ab bubble hide" id="bL" style="left:760px;top:372px;--tx:110px">Lily is stronger. ${spk('Lily is stronger.','Lily 比較強壯。','sm')}</div>
+<div class="ab paper card col a" style="--i:3;left:1090px;top:250px;width:430px;gap:16px"><h3>Last week’s words</h3>
+${[['tall','taller'],['big','bigger'],['strong','stronger']].map(([a,b])=>`<div class="row" style="gap:14px;justify-content:space-between"><p>${a} → <b class="zh">${b}</b></p>${spk(`${a}, ${b}`,'','sm')}</div>`).join('')}</div>`,
+bind:el=>{const m={ben:['#bB','Ben is taller.','Ben 比較高。'],lily:['#bL','Lily is stronger.','Lily 比較強壯。']};
+  $$('g.tapc',el).forEach(g=>{const f=()=>{const [id,en,zh]=m[g.dataset.p];$(id,el).classList.remove('hide');sayEZ(en,zh);jiggle(g,'bounce')};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter')f()})})}});
+
+/* 5 whose baby photo */
+const BABY=[['ben',false],['lily',true],['mimi',false]];
+SL.push({notes:'Hook. “Look at this baby photo. Who is it?” Students find the clues (hair colour, big eyes), say a name, then tap. Answer: Lily — same red-brown hair and big eyes as Mom.',
+html:()=>sceneHome('')+
+`<div class="ab col a" style="left:90px;top:56px;gap:10px"><span class="tag">Hook · Clue detectives</span><div class="row"><h2>Whose baby photo is this?</h2>${spk('Whose baby photo is this?','這是誰的嬰兒照片？')}</div></div>
+<div class="ab paper a" style="--i:1;left:110px;top:220px;width:400px;padding:20px 20px 16px;transform:rotate(-4deg)"><div class="fit" style="background:#EFE2C4;height:360px;border-radius:6px;overflow:hidden">${bust('baby',{zoom:1.9,label:'A baby with a red-brown tuft of hair and big eyes'})}</div><p style="font:600 32px Fredoka,sans-serif;text-align:center;margin-top:10px">Baby photo</p></div>
+${BABY.map(([id],i)=>`<button class="ab paper pick a" style="--i:${i+2};left:${620+i*315}px;top:225px;width:285px;height:530px" data-p="${id}">${fullSvg(id,{label:CAST[id].name}).replace('<svg ','<svg style="height:430px;width:100%" ')}<span class="lab">${CAST[id].name}</span></button>`).join('')}
+<p class="ab fb" id="bFb" style="left:620px;top:780px;width:900px" aria-live="polite"></p>`,
+bind:el=>$$('.pick',el).forEach(b=>b.addEventListener('click',e=>{const ok=b.dataset.p==='lily',f=$('#bFb',el);
+  if(ok){b.classList.add('ok');f.className='ab fb good';f.textContent='Yes! It’s Lily. Same red-brown hair and big eyes!';sayEZ('Yes! It’s Lily. Same red-brown hair and big eyes!','對！是 Lily！一樣的紅棕色頭髮和大眼睛。');confetti(e)}
+  else{f.className='ab fb try';f.textContent='Hmm… look at the hair and the eyes!';sayEZ('Look at the hair and the eyes!','看看頭髮和眼睛！');jiggle(b,'shake')}}))});
+
+/* 6-7 clue words */
+const eq=(x,ne)=>`<rect x="${x}" y="70" width="22" height="7" rx="3" fill="${INK}"/><rect x="${x}" y="86" width="22" height="7" rx="3" fill="${INK}"/>`+(ne?`<path d="M${x+17} 62 L${x+5} 102" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`:'');
+const comp=s=>`<svg viewBox="0 0 300 170" role="img">${s}</svg>`;
+const ART={
+  family:()=>comp(nb('dad',0,0,125)+nb('mom',68,0,125)+nb('ben',148,30,100)+nb('lily',212,40,90)),
+  momdad:()=>comp(nb('mom',10,0,165)+nb('dad',125,0,165)),
+  baby:()=>bust('baby',{zoom:1.9}),
+  same:()=>comp(nb('lily',0,10,150)+eq(139)+nb('mom',150,10,150)),
+  different:()=>comp(nb('ben',0,10,150)+eq(139,1)+nb('mimi',150,10,150)),
+  eyes:()=>bust('lily',{eyes:true}),
+  curly:()=>bust('ben',{zoom:1.7}),straight:()=>bust('mimi',{zoom:1.7}),dimples:()=>bust('dad',{zoom:1.5}),
+  grow:()=>icon('grow','A growing plant'),kind:()=>icon('heart','A smiling heart'),
+  empathy:()=>comp(nb('ben',0,10,150)+nb('leo',150,10,150,{mood:'ok'})+`<g transform="translate(128 52) scale(.38)">${ICON.plain_heart}</g>`)
+};
+const V1=[['family','family','家人','jiārén','Hug yourself'],['momdad','mom / dad','媽媽 / 爸爸','māma / bàba','Point up, then up higher'],['baby','baby','嬰兒','yīng’ér','Rock a baby'],['same','same','一樣','yíyàng','Thumbs together'],['different','different','不一樣','bù yíyàng','Thumbs apart'],['eyes','eyes','眼睛','yǎnjīng','Point to your eyes']];
+const V2=[['curly','curly hair','捲髮','juǎnfǎ','Twirl your hair'],['straight','straight hair','直髮','zhífǎ','Comb your hair down'],['dimples','dimples','酒窩','jiǔwō','Poke your cheeks'],['grow','grow','長大','zhǎngdà','Crouch, then reach up high'],['kind','kind','友善','yǒushàn','Hand on heart'],['empathy','empathy','同理心','tónglǐxīn','Hug a friend (pretend!)']];
+const vocab=(L,n)=>`<div class="pad"><span class="tag a">Clue words · ${n} of 2</span><div class="row a" style="--i:1;align-items:baseline"><h2>Clue Words</h2><p style="color:var(--soft);font-size:26px">Tap a card to flip it · tap the speaker to listen</p></div>
+<div class="grid3">${L.map(([k,en,zh,py,act],i)=>`<div class="flip a" style="--i:${i+2}"><div class="in"><div class="face paper" role="button" tabindex="0" aria-label="${en}, tap to flip"><div class="art">${ART[k]()}</div><h3>${en}</h3>${spk(en,'','sm')}</div><div class="face paper back" role="button" tabindex="0"><p class="zh">${zh}</p><p class="py">${py}</p><p class="act">${act}</p>${spk('',zh,'sm')}</div></div></div>`).join('')}</div></div>`;
+const flipBind=el=>$$('.flip',el).forEach(f=>{const t=()=>f.classList.toggle('f');$$('.face',f).forEach(fc=>{fc.addEventListener('click',t);fc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})})});
+SL.push({cls:'sage dots',notes:'5–10 min. Tap the speaker to hear each word; students repeat with the action. Tap the card to flip to Chinese. TPR: thumbs together = same, thumbs apart = different. Then call “Same!” / “Different!”',html:()=>vocab(V1,1),bind:flipBind});
+SL.push({cls:'sage dots',notes:'TPR: twirl hair for curly, comb hair down for straight, poke cheeks for dimples, crouch and reach up for grow, hand on heart for kind. Ask: “Who has curly hair?” (Ben, Grandma) “Who has dimples?” (Dad, Ben, Grandma)',html:()=>vocab(V2,2),bind:flipBind});
+
+/* 8 clue match */
+const TILES=[['ben','Ben’s curly hair','grandma','Ben has curly hair like Grandma.','Ben 和奶奶一樣有捲髮。',{zoom:1.6}],['ben','Ben’s dimples','dad','Ben has dimples like Dad.','Ben 和爸爸一樣有酒窩。',{zoom:1.3}],['lily','Lily’s red-brown hair','mom','Lily has red-brown hair like Mom.','Lily 和媽媽一樣有紅棕色的頭髮。',{zoom:1.7}],['lily','Lily’s big eyes','mom','Lily has big eyes like Mom.','Lily 和媽媽一樣有大眼睛。',{eyes:true}]];
+SL.push({cls:'sage dots',notes:'10–20 min. Model one together: “Ben has curly hair. Grandma has curly hair. Match!” Then pairs do the Family Photo Match on iPads. Here: tap a clue, then tap the family member. Ask, “What is the same?”',
+html:()=>`<div class="pad" style="gap:18px"><div class="row" style="justify-content:space-between;align-items:flex-end"><div class="col a" style="gap:10px"><span class="tag">Clue detectives</span><h2>Whose clue is it?</h2></div><p class="a" style="--i:1;max-width:620px;font-size:28px">Tap a <b>clue</b>, then tap the <b>family member</b> who has it too.</p></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px">${TILES.map(([id,lab,,,,o],i)=>`<button class="paper pick a" style="--i:${i+2};height:240px" data-k="${i}"><div class="fit" style="height:150px;width:100%">${bust(id,o)}</div><span class="lab" style="font-size:28px">${lab}</span><span class="chk"></span></button>`).join('')}</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding:0 120px">${['grandma','dad','mom'].map((id,i)=>`<button class="paper pick a" style="--i:${i+6};height:330px;background:var(--lemon)" data-t="${id}"><div class="fit" style="height:250px;width:100%">${bust(id,{zoom:1.5})}</div><span class="lab">${CAST[id].name} <span class="zh">${CAST[id].zh}</span></span></button>`).join('')}</div>
+<p class="fb" id="mFb" aria-live="polite"></p></div>`,
+bind:el=>{let sel=null,done=0;const f=$('#mFb',el);
+  $$('[data-k]',el).forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('ok'))return;$$('[data-k]',el).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;f.className='fb';f.textContent='Now tap the family member with the same clue.'}));
+  $$('[data-t]',el).forEach(t=>t.addEventListener('click',e=>{if(!sel){f.className='fb try';f.textContent='Tap a clue first!';jiggle(t,'shake');return}
+    const T=TILES[sel.dataset.k];if(T[2]===t.dataset.t){sel.classList.remove('sel');sel.classList.add('ok');$('.chk',sel).textContent='like '+CAST[T[2]].name+' ✓';sel=null;done++;
+      f.className='fb good';f.textContent=done===4?'All 4 clues found! Great detectives!':T[3];sayEZ(T[3],T[4]);confetti(e)}
+    else{f.className='fb try';f.textContent='Not the same. Look again!';jiggle(t,'shake')}}))}});
+
+/* 9 sentence builder */
+const TR=[['curly hair','捲髮','juǎnfǎ'],['red-brown hair','紅棕色的頭髮','hóngzōngsè de tóufǎ'],['big eyes','大眼睛','dà yǎnjīng'],['dimples','酒窩','jiǔwō'],['straight hair','直髮','zhífǎ']];
+const MB=[['grandma','奶奶','nǎinai','grandma'],['dad','爸爸','bàba','dad'],['mom','媽媽','māma','mom'],['grandpa','爺爺','yéye',''],['big sister','姊姊','jiějie',''],['big brother','哥哥','gēge','ben'],['auntie','阿姨','āyí','']];
+const FACT={ben:{'curly hair':'grandma','dimples':'dad'},lily:{'red-brown hair':'mom','big eyes':'mom'}};
+SL.push({notes:'Sentence frame. Choose who is talking (Ben or Lily), then tap the yellow words to change them. Tap the speaker; students repeat. The card says if it’s true for Ben’s family. Then students make their own: any family member counts — grandma, auntie, big brother. Accept things we learn at home too (laughing the same way).',
+html:()=>`<div class="pad dots" style="gap:20px"><span class="tag a">Say it!</span><h2 class="a" style="--i:1">Build a sentence</h2>
+<div class="row" style="gap:46px;align-items:center;flex:1">
+<div class="paper card col a" style="--i:2;width:520px;align-items:center;gap:12px"><p style="font-weight:800">Who is talking?</p>
+<div class="row" style="gap:12px"><button class="btn sg" data-who="ben" aria-pressed="true">Ben</button><button class="btn" data-who="lily" aria-pressed="false">Lily</button></div>
+<div class="row" id="sPics" style="gap:6px;height:210px"></div><p class="fb" id="sTruth" style="font-size:26px;text-align:center;min-height:68px"></p></div>
+<div class="col a" style="--i:3;flex:1;gap:18px">
+<p class="sent">I have <button class="blank" id="bT">curly hair</button> like my <button class="blank" id="bM">grandma</button>.</p>
+<p class="zh" style="font-size:46px" id="sZh"></p><p class="py" id="sPy"></p>
+<div class="row" style="gap:16px"><span id="sSpk"></span><button class="btn dark" id="bMix">Mix it up!</button><p style="color:var(--soft);font-size:24px">Tap the yellow words to change them.</p></div></div></div></div>`,
+bind:el=>{let who='ben',ti=0,mi=0;
+  const draw=()=>{const t=TR[ti],m=MB[mi];$('#bT',el).textContent=t[0];$('#bM',el).textContent=m[0];
+    $('#sZh',el).textContent=`我和${m[1]}一樣有${t[1]}。`;$('#sPy',el).textContent=`Wǒ hé ${m[2]} yíyàng yǒu ${t[2]}.`;
+    const en=`I have ${t[0]} like my ${m[0]}.`;$('#sSpk',el).innerHTML=spk(en,`我和${m[1]}一樣有${t[1]}。`);
+    let mid=m[3];if(mid==='ben'&&who==='ben')mid='';
+    $('#sPics',el).innerHTML=`<div class="fit" style="width:200px;height:200px">${bust(who)}</div><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">${eq(9).replace(/y="70"/,'y="12"').replace(/y="86"/,'y="24"')}</svg><div class="fit" style="width:200px;height:200px">${bust(mid||'guest',{label:mid?CAST[mid].name:'Someone in your family'})}</div>`;
+    const tr=FACT[who][t[0]]===m[3],T=$('#sTruth',el);T.className='fb '+(tr?'good':'');T.textContent=tr?`True for ${CAST[who].name}’s family!`:'Is it true for you? Make your own!';if(tr)confetti()};
+  $('#bT',el).onclick=()=>{ti=(ti+1)%TR.length;draw()};$('#bM',el).onclick=()=>{mi=(mi+1)%MB.length;draw()};
+  $('#bMix',el).onclick=()=>{ti=Math.floor(Math.random()*TR.length);mi=Math.floor(Math.random()*MB.length);draw()};
+  $$('[data-who]',el).forEach(b=>b.onclick=()=>{who=b.dataset.who;$$('[data-who]',el).forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.classList.toggle('sg',on)});draw()});draw()}});
+
+/* 10 heights */
+SL.push({notes:'20–28 min. “Leo, Ben and Mimi are all 9 years old. Same age. Different heights. Why?” Take a few guesses, then tap Why?',
+html:()=>scenePark([['leo',470],['ben',800],['mimi',1130]].map(([id,x],i)=>wrapRise(place(id,x,820,1.5,{}),i)).join(''),{flowers:false})+
+`<div class="ab" style="top:0;bottom:0;right:0;width:64px;background:repeating-linear-gradient(180deg,transparent 0 28px,rgba(30,43,74,.35) 28px 31px),var(--lemon);box-shadow:-6px 0 14px rgba(30,43,74,.2)"></div>
+<div class="ab col a" style="left:90px;top:56px;gap:10px"><span class="tag">Story time</span><div class="row"><h2>Same age. Different heights. <span class="zh">Why?</span></h2>${spk('Same age. Different heights. Why?','一樣的年紀，不一樣的身高。為什麼？')}</div></div>
+${[['Leo',470],['Ben',800],['Mimi',1130]].map(([n,x])=>`<p class="ab pill" style="left:${x}px;top:834px;font-size:26px">${n} · 9 years old</p>`).join('')}
+<button class="ab btn dark a" style="--i:3;left:90px;top:190px" id="whyB">Why?</button>
+<div class="ab paper card bubble hide" id="whyA" style="left:90px;top:270px;width:560px;font:700 32px/1.3 Fredoka,sans-serif">Our <span class="zh">family</span> + our <span class="zh">choices</span>: sleep, exercise and healthy food! ${spk('Our family and our choices: sleep, exercise and healthy food!','遺傳加上我們的選擇：睡眠、運動和健康的食物！','sm')}</div>`,
+bind:el=>{$('#whyB',el).onclick=e=>{$('#whyA',el).classList.remove('hide');sayEZ('Our family and our choices: sleep, exercise and healthy food!','遺傳加上我們的選擇：睡眠、運動和健康的食物！');confetti(e)}}});
+
+/* 11 sort */
+const HEARTI=`<svg viewBox="0 0 120 120" aria-hidden="true">${ICON.plain_heart}</svg>`,FLEXI=`<svg viewBox="0 0 120 120" aria-hidden="true">${ICON.dumbbell}</svg>`;
+const SORT=[['curly hair','捲髮','f',()=>bust('ben',{zoom:1.6})],['eye color','眼睛的顏色','f',()=>bust('lily',{eyes:true})],['strong muscles','強壯的肌肉','c',()=>icon('dumbbell','A dumbbell')],['healthy teeth','健康的牙齒','c',()=>icon('teeth','Healthy teeth')],['height','身高','b',()=>icon('ruler','A height ruler')]];
+SL.push({cls:'sage dots',notes:'Family or Choices? Students do the gesture first (hands on heart = family, flex arm = choices), then tap. Height is BOTH! Look for: correct gesture for most cards; understands height is “both”.',
+html:()=>`<div class="pad" style="gap:18px"><span class="tag a">Family or Choices?</span><h2 class="a" style="--i:1">Where does it come from?</h2>
+<div class="row a" style="--i:2;gap:40px"><p><b>From my family</b> <span class="zh">遺傳</span> <span class="py">yíchuán</span> = hands on heart</p><p><b>From my choices</b> <span class="zh">我的選擇</span> = flex your arm</p></div>
+<div class="sort" style="flex:1">${SORT.map(([t,zh,a,art],i)=>`<div class="paper sc a" style="--i:${i+3}" data-a="${a}" data-zh="${zh}"><div class="art">${art()}</div><h3>${t}</h3><button class="btn pch" data-v="f">${HEARTI}Family</button><button class="btn och" data-v="c">${FLEXI}Choices</button><p class="res" aria-live="polite"></p></div>`).join('')}</div></div>`,
+bind:el=>$$('.sc',el).forEach(c=>$$('button',c).forEach(b=>b.addEventListener('click',e=>{const a=c.dataset.a,v=b.dataset.v,r=$('.res',c),t=$('h3',c).textContent,zh=c.dataset.zh;c.classList.remove('fam','cho','both');
+  if(a==='b'){c.classList.add('both');r.className='res good';r.textContent='Both! Family + choices';sayEZ('Height is from my family and my choices!',`${zh}是遺傳加上我的選擇！`);confetti(e)}
+  else if(a===v){c.classList.add(a==='f'?'fam':'cho');r.className='res good';r.textContent=a==='f'?'Yes! From my family':'Yes! From my choices';sayEZ(`${t[0].toUpperCase()+t.slice(1)} is from my ${a==='f'?'family':'choices'}.`,`${zh}是${a==='f'?'遺傳':'我的選擇'}。`);confetti(e)}
+  else{r.className='res try';r.textContent='Try again!';jiggle(c,'shake')}})))});
+
+/* 12 key line */
+const ROW=[['dad',150],['grandma',330],['mimi',510],['ben',1090],['leo',1250],['lily',1400],['mom',1540]];
+SL.push({cls:'ochre',notes:'Choral repetition. Tap EN, then 中文, and students echo. Then tap the voice button: whisper, normal, proud voice! Point to the characters: “Same age? Different heights!”',
+html:()=>`<svg class="scene" viewBox="0 0 1600 900" aria-hidden="true">${G(C(150,130,150,'#F3E8D2','',' opacity=".5"')+C(1500,120,90,BO,'pDots'))}${G(P('M0 900 L0 870 C500 850 1100 870 1600 860 L1600 900 Z',FO,'pLeaf'))}${ROW.map(([id,x],i)=>wrapRise(place(id,x,885,.8,{pose:id==='lily'||id==='ben'?'wave':'down'}),i)).join('')}</svg>
+<div class="ab col" style="left:0;right:0;top:70px;align-items:center;text-align:center;gap:14px"><span class="tag lt" style="align-self:center">Say it together!</span>
+<h1 id="keyH" style="font-size:112px;max-width:1300px">${'Everyone grows differently.'.split(' ').map((w,i)=>`<span class="word" style="--i:${i}">${w}</span>`).join(' ')}</h1>
+<p class="zh" style="font-size:70px;color:var(--ink)">每個人長大都不一樣。</p><p class="py" style="color:var(--ink);font-size:28px">Měi gè rén zhǎngdà dōu bù yíyàng.</p>
+<div class="row" style="gap:16px;margin-top:4px"><button class="btn" id="kEn">${SPK.replace('aria-hidden="true"','aria-hidden="true" width="28" height="28" style="vertical-align:-5px"')} EN</button><button class="btn" id="kZh">${SPK.replace('aria-hidden="true"','aria-hidden="true" width="28" height="28" style="vertical-align:-5px"')} 中文</button><button class="btn dark" id="voiceB">Whisper voice</button></div></div>`,
+bind:el=>{$('#kEn',el).onclick=()=>speak([['Everyone grows differently.','en-US']]);$('#kZh',el).onclick=()=>speak([['每個人長大都不一樣。','zh-TW']]);
+  const VO=[['Whisper voice','soft'],['Normal voice',''],['Proud voice!','loud']];let vi=0;
+  $('#voiceB',el).onclick=e=>{el.classList.remove('soft','loud');if(VO[vi][1])el.classList.add(VO[vi][1]);if(VO[vi][1]==='loud')confetti(e);vi=(vi+1)%3;$('#voiceB',el).textContent=VO[vi][0]}}});
+
+/* 13 story 1 */
+SL.push({notes:'Story part 1. The puppet plays Mimi, the teaser (so no student practises mean words). Tap the speakers to hear the story. Ask: “What does Mimi say?”',
+html:()=>scenePark(wrapRise(place('mimi',560,830,1.45,{pose:'point',mood:'tease'}),0)+wrapRise(place('leo',960,830,1.45,{mood:'sad'}),1),{slide:true})+
+`<div class="ab col a" style="left:90px;top:56px;gap:10px"><span class="tag">Story · Part 1 of 3</span><h2>At the playground</h2></div>
+<div class="ab paper card row a" style="--i:2;left:900px;top:70px;width:620px;gap:16px"><p>Mimi sees Leo at the playground.</p>${spk('Mimi sees Leo at the playground.','Mimi 在遊樂場看到 Leo。')}</div>
+<div class="ab bubble pop row" style="--i:3;left:150px;top:268px;width:400px;gap:12px;--tx:300px">“You are so small! Ha ha!” ${spk('You are so small! Ha ha!','你好矮喔！哈哈！','sm')}</div>`});
+
+/* 14 story 2 */
+const MOODS=[['happy','Hmm… look at Leo’s face again.','try','Look at Leo’s face again.','再看看 Leo 的臉。'],['sad','Yes. Leo feels sad. Mimi’s words hurt.','good','Yes. Leo feels sad.','對，Leo 覺得很難過。'],['angry','Maybe! Leo could feel angry too. Teasing is not OK.','good','Leo could feel angry too.','Leo 也可能覺得生氣。']];
+SL.push({notes:'Story part 2. Ask, “How does Leo feel?” Students hold up a feelings face first, then tap. Sad and angry are both fair answers — teasing hurts.',
+html:()=>scenePark(wrapRise(place('leo',400,1085,2.7,{mood:'sad'}),0),{tree:false,flowers:true})+
+`<div class="ab col a" style="left:90px;top:56px;gap:10px"><span class="tag">Story · Part 2 of 3</span><h2>How does Leo feel?</h2></div>
+<div class="ab paper card col a" style="--i:1;left:780px;top:200px;width:740px;align-items:center;gap:20px;padding:30px"><div class="row"><h3>How does Leo feel?</h3>${spk('How does Leo feel?','Leo 覺得怎麼樣？','sm')}</div>
+<div class="row" style="gap:24px">${MOODS.map(([m],i)=>`<button class="paper pick mood" data-i="${i}">${feelFace(m)}<span class="lab">${m}</span></button>`).join('')}</div><p class="fb" id="moFb" style="text-align:center" aria-live="polite"></p></div>`,
+bind:el=>$$('.mood',el).forEach(b=>b.onclick=()=>{const [m,t,c,en,zh]=MOODS[b.dataset.i],f=$('#moFb',el);$$('.mood',el).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');f.className='fb '+c;f.textContent=t;sayEZ(en,zh)})});
+
+/* 15 story 3 */
+const KW=[['ben','Ben says to Mimi','Stop, please. That’s not kind.','請停止，這樣不友善。'],['lily','Lily says to Leo','It’s OK to be different!','不一樣也沒關係！'],['ben','Ben says to Leo','Come play with me!','來跟我一起玩！']];
+SL.push({notes:'Story part 3 + role-play (28–34 min). Ben and Lily rescue Leo with kind words. Tap each sentence: students repeat, and a heart fills. After 3 hearts Leo is happy and Mimi says sorry. Then pairs role-play with the puppet as the teaser. Look for: one kind sentence without the teacher’s model.',
+html:()=>scenePark(`<g id="gMimi">${place('mimi',230,830,1.3,{mood:'tease',pose:'hips'})}</g><g id="gLeo">${place('leo',500,830,1.3,{mood:'sad'})}</g>`+place('ben',730,830,1.3,{pose:'open'})+place('lily',930,830,1.3,{pose:'heart'}),{flowers:true})+
+`<div class="ab col a" style="left:90px;top:56px;gap:10px"><span class="tag">Story · Part 3 of 3 · Role-play</span><h2>Kind Words Rescue</h2></div>
+<div class="ab bubble hide" id="kb0" style="left:520px;top:300px;width:380px;--tx:200px"></div>
+<div class="ab bubble hide" id="kbM" style="left:60px;top:300px;--tx:150px">Sorry, Leo!</div>
+<div class="ab paper card col a" style="--i:1;left:1070px;top:150px;width:470px;gap:14px"><div class="row" style="justify-content:space-between"><p style="font-weight:800" id="kSt">Leo feels sad…</p><div class="meter" id="meter">${[0,1,2].map(()=>`<span><svg viewBox="0 0 120 120" aria-hidden="true">${ICON.plain_heart}</svg></span>`).join('')}</div></div>
+${KW.map(([w,who,t],i)=>`<button class="btn kw" data-k="${i}"><span><span class="who">${who}</span>“${t}”</span></button>`).join('')}
+<button class="btn dark" id="kRe" style="align-self:flex-start;font-size:22px">Swap roles &amp; play again</button></div>`,
+bind:el=>{const used=new Set();const upd=e=>{const n=used.size;$$('#meter span',el).forEach((s,i)=>s.classList.toggle('lit',i<n));
+    $('#gLeo',el).innerHTML=place('leo',500,830,1.3,{mood:n===0?'sad':n<3?'ok':'happy',pose:n===3?'wave':'down'});
+    $('#gMimi',el).innerHTML=place('mimi',230,830,1.3,{mood:n===3?'ok':'tease',pose:n===3?'heart':'hips'});
+    $('#kSt',el).textContent=['Leo feels sad…','Leo feels a little better.','Almost there!','Leo is happy again!'][n];
+    $('#kbM',el).classList.toggle('hide',n<3);if(n===3){confetti(e);setTimeout(()=>speak([['Sorry, Leo!','en-US']]),2600)}};
+  $$('.kw',el).forEach(b=>b.onclick=e=>{const [w,,t,zh]=KW[b.dataset.k],bb=$('#kb0',el);used.add(b.dataset.k);b.classList.add('used');
+    bb.textContent='“'+t+'”';bb.style.left=(w==='ben'?560:760)+'px';bb.style.setProperty('--tx',(w==='ben'?150:150)+'px');bb.classList.remove('hide');sayEZ(t,zh);upd(e)});
+  $('#kRe',el).onclick=()=>{used.clear();$$('.kw',el).forEach(b=>b.classList.remove('used'));$('#kb0',el).classList.add('hide');upd()};upd()}});
+
+/* 16 exit */
+SL.push({notes:'34–40 min. Students draw themselves and one family member, circling the clue they share, then say the sentence. Start the 6-minute timer. Quick share with 2–3 students. If it runs long, finish as a Week 15 warm-up gallery walk.',
+html:()=>`<div class="pad dots" style="gap:20px"><span class="tag a">Exit ticket</span><h2 class="a" style="--i:1">My Family Clue Drawing</h2>
+<div class="row" style="gap:46px;flex:1;align-items:center"><div class="col" style="flex:1;gap:24px">${['Draw <b>you</b> and one <b>family member</b>.','Circle the <b>clue</b> you share.','Say: “I have ___ like my ___.”','Show your thumbs for “Today I can…”'].map((t,i)=>`<div class="row a" style="--i:${i+2};gap:20px"><span style="flex:none;width:68px;height:68px;border-radius:50%;background:var(--orange);color:var(--paper);display:grid;place-items:center;font:700 36px Fredoka,sans-serif;box-shadow:3px 5px 0 rgba(30,43,74,.2)">${i+1}</span><p style="font-size:34px">${t}</p></div>`).join('')}</div>
+<div class="paper card col a" style="--i:5;width:560px;align-items:center;background:var(--lemon);gap:12px"><p style="font-weight:800">Drawing time</p><p class="timer" id="tm">6:00</p>
+<div class="row" style="gap:14px"><button class="btn dark" id="tGo">Start</button><button class="btn" id="tRe">Reset</button></div>
+<svg viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="Example drawing: Ben and Grandma with the same curly hair, circled"><rect x="4" y="4" width="432" height="242" rx="16" fill="${CR}"/>${nb('ben',20,30,200)}${nb('grandma',220,20,215)}<ellipse cx="120" cy="80" rx="74" ry="42" fill="none" stroke="${BO}" stroke-width="5" stroke-dasharray="10 8"/><ellipse cx="327" cy="72" rx="86" ry="46" fill="none" stroke="${BO}" stroke-width="5" stroke-dasharray="10 8"/></svg>
+<p style="font:600 28px Fredoka,sans-serif">“I have curly hair like my grandma.”</p></div></div></div>`,
+bind:el=>{let left=360,id=null;const show=()=>$('#tm',el).textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  $('#tGo',el).onclick=()=>{if(id){clearInterval(id);id=null;$('#tGo',el).textContent='Start';return}$('#tGo',el).textContent='Pause';
+    id=setInterval(()=>{left--;show();if(left<=0){clearInterval(id);id=null;$('#tGo',el).textContent='Start';$('#tm',el).textContent='Time!';confetti()}},1000)};
+  $('#tRe',el).onclick=()=>{clearInterval(id);id=null;left=360;show();$('#tGo',el).textContent='Start'};el._stop=()=>clearInterval(id)}});
+
+/* 17 close */
+SL.push({notes:'Close with the value line chorally (tap the speaker). Home link is optional. The “from my choices” cards lead into Week 15: Good Hygiene Habits and the healthy growth plan.',
+html:()=>sceneNight([['dad',1140],['mom',1300],['grandma',990],['lily',1545],['ben',1425]].map(([id,x],i)=>wrapRise(place(id,x,1000,1.3,{pose:id==='lily'?'wave':'down'}),i)).join(''))+
+`<div class="ab col" style="left:90px;top:60px;width:820px;gap:16px;color:var(--cream)"><span class="tag a" style="background:var(--ochre);color:var(--ink)">Value · Empathy 同理心</span>
+<h1 class="a" style="--i:1;font-size:84px">Everyone grows at their own pace.</h1>
+<div class="row a" style="--i:2;gap:16px"><p style="font-size:42px;color:var(--ochre);font-weight:700">同理心：尊重每個人不同的成長速度。</p>${spk('Everyone grows at their own pace.','同理心：尊重每個人不同的成長速度。')}</div>
+<p class="py a" style="--i:3;color:#C9C8E0">Tónglǐxīn: zūnzhòng měi gè rén bùtóng de chéngzhǎng sùdù.</p>
+<div class="row a" style="--i:4;gap:20px;align-items:stretch;margin-top:10px">${[['Ask at home','“Who do I look like?” Share one answer next week.'],['Next week','Good Hygiene Habits 良好的衛生習慣']].map(([a,b])=>`<div class="card" style="flex:1;background:#2B3756;border-radius:22px;box-shadow:6px 8px 0 var(--ochre)"><p style="color:var(--ochre);font-weight:800;font-size:24px">${a}</p><p style="font-size:28px">${b}</p></div>`).join('')}</div>
+<div class="a" style="--i:5"><button class="btn och" id="party">Celebrate!</button></div></div>`,
+bind:el=>{$('#party',el).onclick=()=>{for(let i=0;i<4;i++)setTimeout(()=>confetti({clientX:innerWidth*(.2+.2*i),clientY:innerHeight*.4}),i*180)}}});
+
+/* ===== deck ===== */
+const stage=$('#stage');
+stage.innerHTML=SL.map((s,i)=>`<section class="slide ${s.cls||''}" aria-roledescription="slide" aria-label="Slide ${i+1} of ${SL.length}"></section>`).join('');
+const S=$$('.slide',stage);
+const render=i=>{const el=S[i];if(el._stop)el._stop();el.classList.remove('soft','loud');el.innerHTML=SL[i].html();if(SL[i].bind)SL[i].bind(el);
+  $$('[data-go]',el).forEach(b=>b.onclick=()=>go(+b.dataset.go))};
+SL.forEach((_,i)=>render(i));
+let cur=0;
+$('#pips').innerHTML=SL.map((_,i)=>`<button aria-label="Go to slide ${i+1}"></button>`).join('');
+const PIP=$$('#pips button');PIP.forEach((b,i)=>b.onclick=()=>go(i));
+function go(i){if(synth)try{synth.cancel()}catch(e){}cur=Math.max(0,Math.min(S.length-1,i));
+  S.forEach((s,j)=>s.classList.toggle('on',j===cur));PIP.forEach((b,j)=>b.classList.toggle('on',j===cur));
+  $('#count').textContent=(cur+1)+' / '+S.length;const n=$('#notes');n.innerHTML='<b>Teacher notes · slide '+(cur+1)+'</b><br>';n.append(SL[cur].notes||'');
+  try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+const setPy=on=>{document.body.classList.toggle('nopy',!on);$('#pyBtn').setAttribute('aria-pressed',on);try{localStorage.setItem('egd-py',on?'1':'0')}catch(e){}};
+let pyOn=true;try{pyOn=localStorage.getItem('egd-py')!=='0'}catch(e){}setPy(pyOn);
+$('#pyBtn').onclick=()=>{pyOn=!pyOn;setPy(pyOn)};
+$('#rsBtn').onclick=()=>{render(cur);toast('Activity reset')};
+$('#nBtn').onclick=()=>{const on=$('#notes').classList.toggle('on');$('#nBtn').setAttribute('aria-pressed',on)};
+$('#fsBtn').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase(),onCtl=tag==='button'||e.target.getAttribute&&e.target.getAttribute('role')==='button';
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!onCtl)){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(e.key==='n'||e.key==='N')$('#nBtn').click();else if(e.key==='p'||e.key==='P')$('#pyBtn').click();else if(e.key==='r'||e.key==='R')$('#rsBtn').click()});
+const fit=()=>{const w=innerWidth-20,h=innerHeight-66-20;stage.style.transform=`translate(-50%,-50%) scale(${Math.min(w/1600,h/900)})`};
+addEventListener('resize',fit);fit();
+const m=/^#s(\d+)$/.exec(location.hash);go(m?+m[1]-1:0);
+addEventListener('hashchange',()=>{const h=/^#s(\d+)$/.exec(location.hash);if(h&&+h[1]-1!==cur)go(+h[1]-1)});
+
+}
+</script>
+</body>
+</html>
